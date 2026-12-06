@@ -1,6 +1,12 @@
 {
   "site_name": "BetterMorong",
   "site_description": "Municipality of Morong, Rizal — Citizen Services & Portal",
+  "accessibility": {
+    "skipToMain": "Skip to main content",
+    "selectLanguage": "Select language",
+    "openMenu": "Open main menu",
+    "closeMenu": "Close main menu"
+  },
   "hero": {
     "title": "Welcome to BetterMorong",
     "subtitle": "A citizen-first portal to find public services, office contacts, and municipal information in Morong, Rizal",

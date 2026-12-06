@@ -138,7 +138,11 @@ const Services: React.FC = () => {
         />
 
         {loading ? (
-          <div className="flex justify-center items-center py-16 text-gray-500">
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex justify-center items-center py-16 text-gray-600"
+          >
             <Text>Loading services...</Text>
           </div>
         ) : (
@@ -152,20 +156,20 @@ const Services: React.FC = () => {
                     className="group flex flex-col justify-between bg-white border border-gray-200 rounded-xl p-5 hover:border-primary-500 hover:shadow-xs transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-600"
                   >
                     <div>
-                      <h3 className="text-base font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">
+                      <h2 className="text-base font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">
                         {subcategory.name}
-                      </h3>
+                      </h2>
                       {subcategory.description && (
                         <p className="mt-2 text-sm text-gray-600 line-clamp-3 leading-relaxed">
                           {subcategory.description}
                         </p>
                       )}
                     </div>
-                    <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-primary-700 font-medium">
+                    <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2 text-xs text-primary-700 font-medium">
                       <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary-50 text-primary-700 border border-primary-100">
                         {categoryData.category || category}
                       </span>
-                      <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                      <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform shrink-0">
                         Read guide <span aria-hidden="true">&rarr;</span>
                       </span>
                     </div>
@@ -181,9 +185,9 @@ const Services: React.FC = () => {
                     className="group flex flex-col sm:flex-row sm:items-center justify-between bg-white border border-gray-200 rounded-xl p-5 hover:border-primary-500 hover:shadow-xs transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-600 gap-3"
                   >
                     <div>
-                      <h3 className="text-base font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">
+                      <h2 className="text-base font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">
                         {subcategory.name}
-                      </h3>
+                      </h2>
                       {subcategory.description && (
                         <p className="mt-1 text-sm text-gray-600 line-clamp-2 leading-relaxed">
                           {subcategory.description}

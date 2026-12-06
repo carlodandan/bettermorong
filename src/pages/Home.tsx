@@ -14,14 +14,14 @@ const Home: React.FC = () => {
         description="Citizen-first portal of BetterMorong (Municipality of Morong, Rizal). Direct access to local public services, offices, ordinances, health programs, and community assistance."
         keywords="BetterMorong, Morong Rizal, citizen portal, Morong services, local government, civic services"
       />
-      <main className="flex-grow">
+      <div className="flex-grow">
         <Hero />
         <ServicesSection limit={4} />
         <EmergencyContactsBanner />
         <GovernmentActivitySection />
         <MunicipalHallMapSection />
         <MorongWeatherWidget />
-      </main>
+      </div>
     </>
   );
 };

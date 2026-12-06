@@ -246,7 +246,9 @@ export default function Document({
   if (loading) {
     return (
       <Section className="p-3 mb-12">
-        <Banner type="info" description="Loading document..." />
+        <div role="status" aria-live="polite">
+          <Banner type="info" description="Loading document..." />
+        </div>
       </Section>
     );
   }
@@ -317,9 +319,9 @@ export default function Document({
                   className="group flex flex-col justify-between bg-white border border-gray-200 rounded-xl p-5 hover:border-primary-500 hover:shadow-xs transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-600"
                 >
                   <div>
-                    <h3 className="text-base font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">
+                    <h2 className="text-base font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">
                       {page.name}
-                    </h3>
+                    </h2>
                     {page.description && (
                       <p className="mt-2 text-sm text-gray-600 line-clamp-3 leading-relaxed">
                         {page.description}
@@ -344,9 +346,9 @@ export default function Document({
                   className="group flex flex-col sm:flex-row sm:items-center justify-between bg-white border border-gray-200 rounded-xl p-5 hover:border-primary-500 hover:shadow-xs transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-600 gap-3"
                 >
                   <div>
-                    <h3 className="text-base font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">
+                    <h2 className="text-base font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">
                       {page.name}
-                    </h3>
+                    </h2>
                     {page.description && (
                       <p className="mt-1 text-sm text-gray-600 line-clamp-2 leading-relaxed">
                         {page.description}
@@ -432,7 +434,7 @@ export default function Document({
         {/* Printable Canonical Source Header */}
         <div className="print-source-header hidden print:block mb-6 pb-3 border-b-2 border-black text-xs text-gray-800">
           <div className="font-bold text-base text-black">
-            BetterMorong — Citizen Services & Transparency Portal
+            BetterMorong — Citizen Services &amp; Transparency Portal
           </div>
           <div>
             Municipality of Morong, Rizal • Official Citizen Service Guide
@@ -479,8 +481,12 @@ export default function Document({
           <div className="mb-8">
             <Suspense
               fallback={
-                <div className="p-8 text-center text-gray-500 bg-white border border-gray-200 rounded-xl animate-pulse">
-                  Loading Morong Census & Growth Dashboard...
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="p-8 text-center text-gray-600 bg-white border border-gray-200 rounded-xl animate-pulse"
+                >
+                  Loading Morong Census &amp; Growth Dashboard...
                 </div>
               }
             >
@@ -489,7 +495,7 @@ export default function Document({
           </div>
         )}
 
-        <article className="bg-white border border-gray-200 rounded-xl p-6 md:p-10 shadow-xs print:border-none print:shadow-none print:p-0">
+        <article className="bg-white border border-gray-200 rounded-xl p-4 sm:p-6 md:p-10 shadow-xs print:border-none print:shadow-none print:p-0">
           <div className="prose prose-slate max-w-none">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
@@ -504,8 +510,12 @@ export default function Document({
           <div className="mt-8">
             <Suspense
               fallback={
-                <div className="p-8 text-center text-gray-500 bg-white border border-gray-200 rounded-xl animate-pulse">
-                  Loading Cedula & tax estimator...
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="p-8 text-center text-gray-600 bg-white border border-gray-200 rounded-xl animate-pulse"
+                >
+                  Loading Cedula &amp; tax estimator...
                 </div>
               }
             >
@@ -518,7 +528,11 @@ export default function Document({
           <div className="mt-8">
             <Suspense
               fallback={
-                <div className="p-8 text-center text-gray-500 bg-white border border-gray-200 rounded-xl animate-pulse">
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="p-8 text-center text-gray-600 bg-white border border-gray-200 rounded-xl animate-pulse"
+                >
                   Loading Real Property Tax estimator...
                 </div>
               }
@@ -531,7 +545,11 @@ export default function Document({
           <div className="mt-8">
             <Suspense
               fallback={
-                <div className="p-8 text-center text-gray-500 bg-white border border-gray-200 rounded-xl animate-pulse">
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="p-8 text-center text-gray-600 bg-white border border-gray-200 rounded-xl animate-pulse"
+                >
                   Loading public documents explorer...
                 </div>
               }
@@ -544,7 +562,11 @@ export default function Document({
           <div className="mt-8">
             <Suspense
               fallback={
-                <div className="p-8 text-center text-gray-500 bg-white border border-gray-200 rounded-xl animate-pulse">
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="p-8 text-center text-gray-600 bg-white border border-gray-200 rounded-xl animate-pulse"
+                >
                   Loading downloadable forms hub...
                 </div>
               }

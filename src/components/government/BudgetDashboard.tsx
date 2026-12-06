@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import {
   TrendingUp,
   TrendingDown,
@@ -23,6 +23,14 @@ export default function BudgetDashboard() {
   >('analytics');
   const [hoveredIncome, setHoveredIncome] = useState<string | null>(null);
   const [hoveredExp, setHoveredExp] = useState<string | null>(null);
+
+  const baseId = useId();
+  const analyticsTabId = `${baseId}-tab-analytics`;
+  const tablesTabId = `${baseId}-tab-tables`;
+  const insightsTabId = `${baseId}-tab-insights`;
+  const analyticsPanelId = `${baseId}-panel-analytics`;
+  const tablesPanelId = `${baseId}-panel-tables`;
+  const insightsPanelId = `${baseId}-panel-insights`;
 
   // Financial Data - FY 2025 (Preliminary)
   const data = {
@@ -79,16 +87,22 @@ export default function BudgetDashboard() {
     <div className="space-y-8 font-sans">
       {/* Header Banner */}
       <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-        <div className="absolute -right-16 -bottom-16 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+        <div
+          className="absolute -right-16 -bottom-16 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"
+          aria-hidden="true"
+        />
         <div className="relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold text-blue-200 mb-3 border border-white/10">
-            <ShieldCheck className="w-3.5 h-3.5 text-blue-300" />
-            <span>BLGF Financial Transparency & Public Accountability</span>
+            <ShieldCheck
+              className="w-3.5 h-3.5 text-blue-300"
+              aria-hidden="true"
+            />
+            <span>BLGF Financial Transparency &amp; Public Accountability</span>
           </div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-            Statement of Receipts & Expenditures
+            Statement of Receipts &amp; Expenditures
           </h1>
-          <p className="text-blue-200/90 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+          <p className="text-blue-100/95 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
             Official municipal revenues, operating expenditures, capital
             investments, and fund balances of Morong, Rizal for{' '}
             <strong className="text-white">FY 2025 (Preliminary)</strong>,
@@ -112,9 +126,10 @@ export default function BudgetDashboard() {
               href="https://blgf.gov.ph/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-blue-300 hover:text-white transition-colors underline ml-auto"
+              className="inline-flex items-center gap-1 text-blue-200 hover:text-white transition-colors underline sm:ml-auto py-1"
             >
-              Verify on BLGF Portal <ExternalLink className="w-3 h-3" />
+              Verify on BLGF Portal{' '}
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -128,7 +143,10 @@ export default function BudgetDashboard() {
             <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider">
               Total Operating Income
             </span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <div
+              className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
               <TrendingUp className="w-5 h-5" />
             </div>
           </div>
@@ -136,7 +154,10 @@ export default function BudgetDashboard() {
             ₱{data.income.total.toFixed(2)} M
           </div>
           <div className="mt-2 text-xs text-emerald-700 font-medium flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span
+              className="w-2 h-2 rounded-full bg-emerald-500 shrink-0"
+              aria-hidden="true"
+            />
             <span>Local: 25.3% · External: 74.7%</span>
           </div>
         </div>
@@ -147,16 +168,22 @@ export default function BudgetDashboard() {
             <span className="text-xs font-bold text-amber-800 uppercase tracking-wider">
               Total Expenditures
             </span>
-            <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <div
+              className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
               <TrendingDown className="w-5 h-5" />
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-2">
             ₱{data.expenditures.total.toFixed(2)} M
           </div>
-          <div className="mt-2 text-xs text-amber-700 font-medium flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span>Public Services, Social & Economic Ops</span>
+          <div className="mt-2 text-xs text-amber-800 font-medium flex items-center gap-1.5">
+            <span
+              className="w-2 h-2 rounded-full bg-amber-500 shrink-0"
+              aria-hidden="true"
+            />
+            <span>Public Services, Social &amp; Economic Ops</span>
           </div>
         </div>
 
@@ -166,7 +193,10 @@ export default function BudgetDashboard() {
             <span className="text-xs font-bold text-blue-800 uppercase tracking-wider">
               Net Operating Income
             </span>
-            <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+            <div
+              className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
               <Scale className="w-5 h-5" />
             </div>
           </div>
@@ -174,7 +204,10 @@ export default function BudgetDashboard() {
             +₱{data.netIncome.toFixed(2)} M
           </div>
           <div className="mt-2 text-xs text-blue-700 font-medium flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span
+              className="w-2 h-2 rounded-full bg-blue-500 shrink-0"
+              aria-hidden="true"
+            />
             <span>Positive Operating Surplus (+19.4%)</span>
           </div>
         </div>
@@ -185,7 +218,10 @@ export default function BudgetDashboard() {
             <span className="text-xs font-bold text-purple-800 uppercase tracking-wider">
               Fund / Cash Balance (End)
             </span>
-            <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+            <div
+              className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
               <Wallet className="w-5 h-5" />
             </div>
           </div>
@@ -193,62 +229,92 @@ export default function BudgetDashboard() {
             ₱{data.cash.end.toFixed(2)} M
           </div>
           <div className="mt-2 text-xs text-purple-700 font-medium flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-purple-500"></span>
-            <span>Liquid Reserves after Prior AP & Reserves</span>
+            <span
+              className="w-2 h-2 rounded-full bg-purple-500 shrink-0"
+              aria-hidden="true"
+            />
+            <span>Liquid Reserves after Prior AP &amp; Reserves</span>
           </div>
         </div>
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex items-center gap-2 border-b border-gray-200 pb-2">
+      <div
+        role="tablist"
+        aria-label="Budget dashboard sections"
+        className="flex flex-wrap items-center gap-2 border-b border-gray-200 pb-2"
+      >
         <button
+          id={analyticsTabId}
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'analytics'}
+          aria-controls={analyticsPanelId}
           onClick={() => setActiveTab('analytics')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg text-sm font-semibold transition-all cursor-pointer ${
             activeTab === 'analytics'
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+              ? 'bg-primary-700 text-white shadow-xs'
+              : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
           }`}
         >
-          <PieChartIcon className="w-4 h-4" />
-          <span>Visual Analytics & Charts</span>
+          <PieChartIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Visual Analytics &amp; Charts</span>
         </button>
 
         <button
+          id={tablesTabId}
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'tables'}
+          aria-controls={tablesPanelId}
           onClick={() => setActiveTab('tables')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg text-sm font-semibold transition-all cursor-pointer ${
             activeTab === 'tables'
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+              ? 'bg-primary-700 text-white shadow-xs'
+              : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
           }`}
         >
-          <TableIcon className="w-4 h-4" />
+          <TableIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Itemized Accounting Tables</span>
         </button>
 
         <button
+          id={insightsTabId}
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'insights'}
+          aria-controls={insightsPanelId}
           onClick={() => setActiveTab('insights')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg text-sm font-semibold transition-all cursor-pointer ${
             activeTab === 'insights'
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+              ? 'bg-primary-700 text-white shadow-xs'
+              : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
           }`}
         >
-          <Info className="w-4 h-4" />
+          <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Citizen Insights (FY 2025)</span>
         </button>
       </div>
 
       {/* TAB 1: VISUAL ANALYTICS */}
       {activeTab === 'analytics' && (
-        <div className="space-y-8">
+        <div
+          id={analyticsPanelId}
+          role="tabpanel"
+          aria-labelledby={analyticsTabId}
+          className="space-y-8"
+        >
           {/* Charts Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Chart 1: Income Composition */}
             <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-gray-100 flex-wrap">
                   <div className="flex items-center gap-2">
-                    <Receipt className="w-5 h-5 text-sky-600" />
+                    <Receipt
+                      className="w-5 h-5 text-sky-600 shrink-0"
+                      aria-hidden="true"
+                    />
                     <h2 className="text-base sm:text-lg font-bold text-gray-900">
                       Income Composition (FY 2025)
                     </h2>
@@ -264,6 +330,7 @@ export default function BudgetDashboard() {
                     <svg
                       viewBox="0 0 200 200"
                       className="w-full h-full transform -rotate-90"
+                      aria-hidden="true"
                     >
                       <circle
                         cx="100"
@@ -311,13 +378,13 @@ export default function BudgetDashboard() {
                       />
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                      <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">
                         Total
                       </span>
                       <span className="text-lg font-extrabold text-gray-900">
                         ₱354.1M
                       </span>
-                      <span className="text-xs text-gray-400 font-medium">
+                      <span className="text-xs text-gray-600 font-medium">
                         100%
                       </span>
                     </div>
@@ -325,64 +392,81 @@ export default function BudgetDashboard() {
 
                   {/* Interactive Breakdown Items */}
                   <div className="flex-1 w-full space-y-2.5 text-xs">
-                    <div
+                    <button
+                      type="button"
                       onMouseEnter={() => setHoveredIncome('external')}
                       onMouseLeave={() => setHoveredIncome(null)}
-                      className={`p-3 rounded-xl border transition-all cursor-pointer ${
+                      onFocus={() => setHoveredIncome('external')}
+                      onBlur={() => setHoveredIncome(null)}
+                      className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
                         hoveredIncome === 'external'
                           ? 'bg-sky-100 border-sky-300 shadow-xs'
                           : 'bg-sky-50/70 border-sky-100 hover:bg-sky-50'
                       }`}
                     >
-                      <div className="flex justify-between items-center text-sm font-bold text-sky-950">
+                      <div className="flex justify-between items-center gap-2 text-sm font-bold text-sky-950">
                         <span className="flex items-center gap-2">
-                          <span className="w-3 h-3 rounded-full bg-sky-600 inline-block"></span>
+                          <span
+                            className="w-3 h-3 rounded-full bg-sky-600 inline-block shrink-0"
+                            aria-hidden="true"
+                          />
                           External Sources (NTA)
                         </span>
-                        <span>₱264.69 M</span>
+                        <span className="shrink-0">₱264.69 M</span>
                       </div>
-                      <div className="text-xs text-sky-700 mt-1 flex justify-between">
-                        <span>National Tax Allotment & collection shares</span>
-                        <span className="font-extrabold text-sky-900">
+                      <div className="text-xs text-sky-800 mt-1 flex justify-between gap-2">
+                        <span>
+                          National Tax Allotment &amp; collection shares
+                        </span>
+                        <span className="font-extrabold text-sky-900 shrink-0">
                           74.7%
                         </span>
                       </div>
-                    </div>
+                    </button>
 
-                    <div
+                    <button
+                      type="button"
                       onMouseEnter={() => setHoveredIncome('local')}
                       onMouseLeave={() => setHoveredIncome(null)}
-                      className={`p-3 rounded-xl border transition-all cursor-pointer ${
+                      onFocus={() => setHoveredIncome('local')}
+                      onBlur={() => setHoveredIncome(null)}
+                      className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
                         hoveredIncome === 'local'
                           ? 'bg-emerald-100 border-emerald-300 shadow-xs'
                           : 'bg-emerald-50/70 border-emerald-100 hover:bg-emerald-50'
                       }`}
                     >
-                      <div className="flex justify-between items-center text-sm font-bold text-emerald-950">
+                      <div className="flex justify-between items-center gap-2 text-sm font-bold text-emerald-950">
                         <span className="flex items-center gap-2">
-                          <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                          <span
+                            className="w-3 h-3 rounded-full bg-emerald-500 inline-block shrink-0"
+                            aria-hidden="true"
+                          />
                           Local Sources
                         </span>
-                        <span>₱89.42 M</span>
+                        <span className="shrink-0">₱89.42 M</span>
                       </div>
-                      <div className="text-xs text-emerald-700 mt-1 flex justify-between">
+                      <div className="text-xs text-emerald-800 mt-1 flex justify-between gap-2">
                         <span>Tax (₱63.92M) + Non-Tax (₱25.51M)</span>
-                        <span className="font-extrabold text-emerald-900">
+                        <span className="font-extrabold text-emerald-900 shrink-0">
                           25.3%
                         </span>
                       </div>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </div>
 
               {/* Progress Meter */}
               <div className="pt-4 border-t border-gray-100">
-                <div className="text-xs text-gray-500 font-medium mb-1.5 flex justify-between">
+                <div className="text-xs text-gray-600 font-medium mb-1.5 flex flex-wrap justify-between gap-1">
                   <span>Revenue Ratio</span>
                   <span>74.7% National Allotment vs 25.3% Local Taxes</span>
                 </div>
-                <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden flex">
+                <div
+                  className="w-full h-3 bg-gray-100 rounded-full overflow-hidden flex"
+                  aria-hidden="true"
+                >
                   <div
                     className="h-full bg-sky-600"
                     style={{ width: '74.75%' }}
@@ -400,9 +484,12 @@ export default function BudgetDashboard() {
             {/* Chart 2: Expenditure Allocation */}
             <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-gray-100 flex-wrap">
                   <div className="flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-blue-600" />
+                    <Building2
+                      className="w-5 h-5 text-blue-600 shrink-0"
+                      aria-hidden="true"
+                    />
                     <h2 className="text-base sm:text-lg font-bold text-gray-900">
                       Expenditure Allocation (FY 2025)
                     </h2>
@@ -418,6 +505,7 @@ export default function BudgetDashboard() {
                     <svg
                       viewBox="0 0 200 200"
                       className="w-full h-full transform -rotate-90"
+                      aria-hidden="true"
                     >
                       <circle
                         cx="100"
@@ -501,13 +589,13 @@ export default function BudgetDashboard() {
                       />
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                      <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">
                         Total
                       </span>
                       <span className="text-lg font-extrabold text-gray-900">
                         ₱285.5M
                       </span>
-                      <span className="text-xs text-gray-400 font-medium">
+                      <span className="text-xs text-gray-600 font-medium">
                         100%
                       </span>
                     </div>
@@ -515,88 +603,115 @@ export default function BudgetDashboard() {
 
                   {/* Interactive Breakdown Items */}
                   <div className="flex-1 w-full space-y-2 text-xs">
-                    <div
+                    <button
+                      type="button"
                       onMouseEnter={() => setHoveredExp('gps')}
                       onMouseLeave={() => setHoveredExp(null)}
-                      className={`flex items-center justify-between p-2 rounded-lg border transition-all cursor-pointer ${
+                      onFocus={() => setHoveredExp('gps')}
+                      onBlur={() => setHoveredExp(null)}
+                      className={`w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg border transition-all cursor-pointer ${
                         hoveredExp === 'gps'
                           ? 'bg-blue-100 border-blue-300'
                           : 'bg-blue-50/70 border-blue-100 hover:bg-blue-50'
                       }`}
                     >
                       <span className="flex items-center gap-1.5 font-bold text-blue-950">
-                        <span className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
+                        <span
+                          className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block shrink-0"
+                          aria-hidden="true"
+                        />
                         General Public Services
                       </span>
-                      <span className="font-extrabold text-blue-950">
+                      <span className="font-extrabold text-blue-950 shrink-0">
                         ₱204.58M (71.7%)
                       </span>
-                    </div>
+                    </button>
 
-                    <div
+                    <button
+                      type="button"
                       onMouseEnter={() => setHoveredExp('social')}
                       onMouseLeave={() => setHoveredExp(null)}
-                      className={`flex items-center justify-between p-2 rounded-lg border transition-all cursor-pointer ${
+                      onFocus={() => setHoveredExp('social')}
+                      onBlur={() => setHoveredExp(null)}
+                      className={`w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg border transition-all cursor-pointer ${
                         hoveredExp === 'social'
                           ? 'bg-purple-100 border-purple-300'
                           : 'bg-purple-50/70 border-purple-100 hover:bg-purple-50'
                       }`}
                     >
                       <span className="flex items-center gap-1.5 font-bold text-purple-950">
-                        <span className="w-2.5 h-2.5 rounded-full bg-purple-600 inline-block"></span>
+                        <span
+                          className="w-2.5 h-2.5 rounded-full bg-purple-600 inline-block shrink-0"
+                          aria-hidden="true"
+                        />
                         Social Services
                       </span>
-                      <span className="font-extrabold text-purple-950">
+                      <span className="font-extrabold text-purple-950 shrink-0">
                         ₱43.56M (15.3%)
                       </span>
-                    </div>
+                    </button>
 
-                    <div
+                    <button
+                      type="button"
                       onMouseEnter={() => setHoveredExp('economic')}
                       onMouseLeave={() => setHoveredExp(null)}
-                      className={`flex items-center justify-between p-2 rounded-lg border transition-all cursor-pointer ${
+                      onFocus={() => setHoveredExp('economic')}
+                      onBlur={() => setHoveredExp(null)}
+                      className={`w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg border transition-all cursor-pointer ${
                         hoveredExp === 'economic'
                           ? 'bg-amber-100 border-amber-300'
                           : 'bg-amber-50/70 border-amber-100 hover:bg-amber-50'
                       }`}
                     >
                       <span className="flex items-center gap-1.5 font-bold text-amber-950">
-                        <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                        <span
+                          className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block shrink-0"
+                          aria-hidden="true"
+                        />
                         Economic Services
                       </span>
-                      <span className="font-extrabold text-amber-950">
+                      <span className="font-extrabold text-amber-950 shrink-0">
                         ₱27.19M (9.5%)
                       </span>
-                    </div>
+                    </button>
 
-                    <div
+                    <button
+                      type="button"
                       onMouseEnter={() => setHoveredExp('debt')}
                       onMouseLeave={() => setHoveredExp(null)}
-                      className={`flex items-center justify-between p-2 rounded-lg border transition-all cursor-pointer ${
+                      onFocus={() => setHoveredExp('debt')}
+                      onBlur={() => setHoveredExp(null)}
+                      className={`w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg border transition-all cursor-pointer ${
                         hoveredExp === 'debt'
                           ? 'bg-red-100 border-red-300'
                           : 'bg-red-50/70 border-red-100 hover:bg-red-50'
                       }`}
                     >
                       <span className="flex items-center gap-1.5 font-bold text-red-950">
-                        <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
+                        <span
+                          className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block shrink-0"
+                          aria-hidden="true"
+                        />
                         Debt Service (Interest)
                       </span>
-                      <span className="font-extrabold text-red-950">
+                      <span className="font-extrabold text-red-950 shrink-0">
                         ₱10.17M (3.6%)
                       </span>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </div>
 
               {/* Progress Meter */}
               <div className="pt-4 border-t border-gray-100">
-                <div className="text-xs text-gray-500 font-medium mb-1.5 flex justify-between">
+                <div className="text-xs text-gray-600 font-medium mb-1.5 flex flex-wrap justify-between gap-1">
                   <span>Functional Expenditure Share</span>
                   <span>General Services (71.7%) leads</span>
                 </div>
-                <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden flex">
+                <div
+                  className="w-full h-3 bg-gray-100 rounded-full overflow-hidden flex"
+                  aria-hidden="true"
+                >
                   <div
                     className="h-full bg-blue-600"
                     style={{ width: '71.65%' }}
@@ -624,11 +739,14 @@ export default function BudgetDashboard() {
 
           {/* Cash Flow Bridge */}
           <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-5">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-gray-100 mb-5 flex-wrap">
               <div className="flex items-center gap-2">
-                <Coins className="w-5 h-5 text-purple-600" />
+                <Coins
+                  className="w-5 h-5 text-purple-600 shrink-0"
+                  aria-hidden="true"
+                />
                 <h2 className="text-base sm:text-lg font-bold text-gray-900">
-                  Cash Flow & Fund Availability Bridge (FY 2025)
+                  Cash Flow &amp; Fund Availability Bridge (FY 2025)
                 </h2>
               </div>
               <span className="text-xs font-semibold px-2.5 py-1 bg-purple-100 text-purple-800 rounded-full">
@@ -636,15 +754,15 @@ export default function BudgetDashboard() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                <div className="text-xs text-slate-500 font-bold uppercase tracking-wider">
+                <div className="text-xs text-slate-600 font-bold uppercase tracking-wider">
                   Beginning Cash
                 </div>
                 <div className="text-lg font-extrabold text-slate-900 mt-1">
                   ₱102.27 M
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5 font-medium">
+                <div className="text-xs text-slate-600 mt-0.5 font-medium">
                   Jan 1, 2025
                 </div>
               </div>
@@ -689,22 +807,22 @@ export default function BudgetDashboard() {
                 <div className="text-xs text-amber-800 font-bold uppercase tracking-wider">
                   - Continuing Approp
                 </div>
-                <div className="text-lg font-extrabold text-amber-700 mt-1">
+                <div className="text-lg font-extrabold text-amber-800 mt-1">
                   -₱20.23 M
                 </div>
-                <div className="text-xs text-amber-700 mt-0.5 font-medium">
+                <div className="text-xs text-amber-800 mt-0.5 font-medium">
                   Reserved budget
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-purple-600 to-indigo-700 text-white p-3.5 rounded-xl shadow-xs">
-                <div className="text-xs text-purple-200 font-bold uppercase tracking-wider">
+              <div className="bg-gradient-to-br from-purple-700 to-indigo-800 text-white p-3.5 rounded-xl shadow-xs">
+                <div className="text-xs text-purple-100 font-bold uppercase tracking-wider">
                   = Ending Cash
                 </div>
                 <div className="text-lg font-extrabold text-white mt-1">
                   ₱89.05 M
                 </div>
-                <div className="text-xs text-purple-200 mt-0.5 font-medium">
+                <div className="text-xs text-purple-100 mt-0.5 font-medium">
                   Available liquid fund
                 </div>
               </div>
@@ -715,16 +833,24 @@ export default function BudgetDashboard() {
 
       {/* TAB 2: ITEMIZED TABLES */}
       {activeTab === 'tables' && (
-        <div className="space-y-8 bg-white border border-gray-200 rounded-2xl p-6 shadow-xs">
+        <div
+          id={tablesPanelId}
+          role="tabpanel"
+          aria-labelledby={tablesTabId}
+          className="space-y-8 bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-xs"
+        >
           <div className="flex items-center justify-between pb-3 border-b border-gray-100">
             <div>
               <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                <FileSpreadsheet className="w-5 h-5 text-blue-600" />
+                <FileSpreadsheet
+                  className="w-5 h-5 text-blue-600 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>
                   BLGF Official Financial Accounts (FY 2025 Preliminary)
                 </span>
               </h2>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-gray-600 mt-0.5">
                 Statement of Receipts and Expenditures · Municipality of Morong,
                 Rizal · All figures in Millions (₱M)
               </p>
@@ -734,15 +860,30 @@ export default function BudgetDashboard() {
           {/* Table 1: Local Sources */}
           <div className="space-y-3">
             <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span
+                className="w-2 h-2 rounded-full bg-emerald-500"
+                aria-hidden="true"
+              />
               1. Local Sources — Tax Revenue
             </h3>
-            <div className="overflow-x-auto border border-gray-200 rounded-xl">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Local Sources — Tax Revenue table"
+              className="overflow-x-auto border border-gray-200 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+            >
               <table className="w-full text-sm text-left border-collapse">
+                <caption className="sr-only">
+                  Local Sources Tax Revenue in PHP Millions
+                </caption>
                 <thead className="bg-gray-50 border-b border-gray-200 text-xs font-bold text-gray-700 uppercase">
                   <tr>
-                    <th className="py-3 px-4">Category</th>
-                    <th className="py-3 px-4 text-center w-40">Amount (₱M)</th>
+                    <th scope="col" className="py-3 px-4">
+                      Category
+                    </th>
+                    <th scope="col" className="py-3 px-4 text-center w-40">
+                      Amount (₱M)
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -791,15 +932,28 @@ export default function BudgetDashboard() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-teal-500"></span>
+                <span
+                  className="w-2 h-2 rounded-full bg-teal-500"
+                  aria-hidden="true"
+                />
                 2. Local Sources — Non-Tax Revenue
               </h3>
-              <div className="overflow-x-auto border border-gray-200 rounded-xl">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label="Local Sources — Non-Tax Revenue table"
+                className="overflow-x-auto border border-gray-200 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+              >
                 <table className="w-full text-sm text-left border-collapse">
+                  <caption className="sr-only">
+                    Local Sources Non-Tax Revenue in PHP Millions
+                  </caption>
                   <thead className="bg-gray-50 border-b border-gray-200 text-xs font-bold text-gray-700 uppercase">
                     <tr>
-                      <th className="py-3 px-4">Category</th>
-                      <th className="py-3 px-4 text-center w-36">
+                      <th scope="col" className="py-3 px-4">
+                        Category
+                      </th>
+                      <th scope="col" className="py-3 px-4 text-center w-36">
                         Amount (₱M)
                       </th>
                     </tr>
@@ -850,15 +1004,28 @@ export default function BudgetDashboard() {
 
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-sky-500"></span>
+                <span
+                  className="w-2 h-2 rounded-full bg-sky-500"
+                  aria-hidden="true"
+                />
                 3. External Sources
               </h3>
-              <div className="overflow-x-auto border border-gray-200 rounded-xl">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label="External Sources Revenue table"
+                className="overflow-x-auto border border-gray-200 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+              >
                 <table className="w-full text-sm text-left border-collapse">
+                  <caption className="sr-only">
+                    External Sources Revenue in PHP Millions
+                  </caption>
                   <thead className="bg-gray-50 border-b border-gray-200 text-xs font-bold text-gray-700 uppercase">
                     <tr>
-                      <th className="py-3 px-4">Category</th>
-                      <th className="py-3 px-4 text-center w-36">
+                      <th scope="col" className="py-3 px-4">
+                        Category
+                      </th>
+                      <th scope="col" className="py-3 px-4 text-center w-36">
                         Amount (₱M)
                       </th>
                     </tr>
@@ -911,16 +1078,34 @@ export default function BudgetDashboard() {
           {/* Table 3: Expenditures */}
           <div className="space-y-3">
             <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span
+                className="w-2 h-2 rounded-full bg-blue-500"
+                aria-hidden="true"
+              />
               4. Current Operating Expenditures
             </h3>
-            <div className="overflow-x-auto border border-gray-200 rounded-xl">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Current Operating Expenditures table"
+              className="overflow-x-auto border border-gray-200 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+            >
               <table className="w-full text-sm text-left border-collapse">
+                <caption className="sr-only">
+                  Current Operating Expenditures by Functional Sector in PHP
+                  Millions
+                </caption>
                 <thead className="bg-gray-50 border-b border-gray-200 text-xs font-bold text-gray-700 uppercase">
                   <tr>
-                    <th className="py-3 px-4">Functional Sector / Service</th>
-                    <th className="py-3 px-4 text-center w-40">Amount (₱M)</th>
-                    <th className="py-3 px-4 text-center w-28">Share %</th>
+                    <th scope="col" className="py-3 px-4">
+                      Functional Sector / Service
+                    </th>
+                    <th scope="col" className="py-3 px-4 text-center w-40">
+                      Amount (₱M)
+                    </th>
+                    <th scope="col" className="py-3 px-4 text-center w-28">
+                      Share %
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -936,28 +1121,28 @@ export default function BudgetDashboard() {
                   </tr>
                   <tr className="hover:bg-gray-50/50">
                     <td className="py-2.5 px-4 text-gray-700 pl-8">
-                      • Health, Nutrition & Population Control
+                      • Health, Nutrition &amp; Population Control
                     </td>
                     <td className="py-2.5 px-4 text-center font-mono">23.63</td>
-                    <td className="py-2.5 px-4 text-center font-mono text-gray-500">
+                    <td className="py-2.5 px-4 text-center font-mono text-gray-600">
                       8.3%
                     </td>
                   </tr>
                   <tr className="hover:bg-gray-50/50">
                     <td className="py-2.5 px-4 text-gray-700 pl-8">
-                      • Education, Culture & Sports / Manpower
+                      • Education, Culture &amp; Sports / Manpower
                     </td>
                     <td className="py-2.5 px-4 text-center font-mono">12.05</td>
-                    <td className="py-2.5 px-4 text-center font-mono text-gray-500">
+                    <td className="py-2.5 px-4 text-center font-mono text-gray-600">
                       4.2%
                     </td>
                   </tr>
                   <tr className="hover:bg-gray-50/50">
                     <td className="py-2.5 px-4 text-gray-700 pl-8">
-                      • Social Services & Social Welfare Assistance
+                      • Social Services &amp; Social Welfare Assistance
                     </td>
                     <td className="py-2.5 px-4 text-center font-mono">7.88</td>
-                    <td className="py-2.5 px-4 text-center font-mono text-gray-500">
+                    <td className="py-2.5 px-4 text-center font-mono text-gray-600">
                       2.8%
                     </td>
                   </tr>
@@ -980,7 +1165,7 @@ export default function BudgetDashboard() {
                   </tr>
                   <tr className="hover:bg-gray-50/50 font-semibold text-gray-900">
                     <td className="py-2.5 px-4">
-                      Debt Service (Interest Expense & Bank Charges)
+                      Debt Service (Interest Expense &amp; Bank Charges)
                     </td>
                     <td className="py-2.5 px-4 text-center font-mono font-bold">
                       10.17
@@ -1005,15 +1190,28 @@ export default function BudgetDashboard() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
-                5. Capital Outlay & Investments
+                <span
+                  className="w-2 h-2 rounded-full bg-indigo-500"
+                  aria-hidden="true"
+                />
+                5. Capital Outlay &amp; Investments
               </h3>
-              <div className="overflow-x-auto border border-gray-200 rounded-xl">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label="Capital Outlay & Investments table"
+                className="overflow-x-auto border border-gray-200 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+              >
                 <table className="w-full text-sm text-left border-collapse">
+                  <caption className="sr-only">
+                    Capital Outlay and Investments in PHP Millions
+                  </caption>
                   <thead className="bg-gray-50 border-b border-gray-200 text-xs font-bold text-gray-700 uppercase">
                     <tr>
-                      <th className="py-3 px-4">Item</th>
-                      <th className="py-3 px-4 text-center w-36">
+                      <th scope="col" className="py-3 px-4">
+                        Item
+                      </th>
+                      <th scope="col" className="py-3 px-4 text-center w-36">
                         Amount (₱M)
                       </th>
                     </tr>
@@ -1021,7 +1219,7 @@ export default function BudgetDashboard() {
                   <tbody className="divide-y divide-gray-100">
                     <tr className="hover:bg-gray-50/50">
                       <td className="py-2.5 px-4 text-gray-700">
-                        Property, Plant & Equipment (Assets)
+                        Property, Plant &amp; Equipment (Assets)
                       </td>
                       <td className="py-2.5 px-4 text-center font-mono font-bold">
                         52.59
@@ -1056,15 +1254,28 @@ export default function BudgetDashboard() {
 
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-purple-500"></span>
+                <span
+                  className="w-2 h-2 rounded-full bg-purple-500"
+                  aria-hidden="true"
+                />
                 6. Fund / Cash Balance Reconciliation
               </h3>
-              <div className="overflow-x-auto border border-gray-200 rounded-xl">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label="Fund / Cash Balance Reconciliation table"
+                className="overflow-x-auto border border-gray-200 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+              >
                 <table className="w-full text-sm text-left border-collapse">
+                  <caption className="sr-only">
+                    Fund and Cash Balance Reconciliation in PHP Millions
+                  </caption>
                   <thead className="bg-gray-50 border-b border-gray-200 text-xs font-bold text-gray-700 uppercase">
                     <tr>
-                      <th className="py-3 px-4">Cash Position Flow</th>
-                      <th className="py-3 px-4 text-center w-36">
+                      <th scope="col" className="py-3 px-4">
+                        Cash Position Flow
+                      </th>
+                      <th scope="col" className="py-3 px-4 text-center w-36">
                         Amount (₱M)
                       </th>
                     </tr>
@@ -1103,10 +1314,10 @@ export default function BudgetDashboard() {
                       </td>
                     </tr>
                     <tr className="hover:bg-gray-50/50">
-                      <td className="py-2.5 px-4 text-amber-700">
+                      <td className="py-2.5 px-4 text-amber-800">
                         Less: Continuing Appropriations
                       </td>
-                      <td className="py-2.5 px-4 text-center font-mono text-amber-700 font-bold">
+                      <td className="py-2.5 px-4 text-center font-mono text-amber-800 font-bold">
                         -20.23
                       </td>
                     </tr>
@@ -1126,12 +1337,20 @@ export default function BudgetDashboard() {
 
       {/* TAB 3: CITIZEN INSIGHTS */}
       {activeTab === 'insights' && (
-        <div className="space-y-6">
+        <div
+          id={insightsPanelId}
+          role="tabpanel"
+          aria-labelledby={insightsTabId}
+          className="space-y-6"
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white border border-sky-200 rounded-2xl p-5 shadow-xs">
               <div className="flex items-center gap-2 text-sky-800 font-bold text-sm mb-2">
-                <Building2 className="w-4 h-4 text-sky-600" />
-                <span>🏛️ NTA Dependency: 74.7% of Operating Income</span>
+                <Building2
+                  className="w-4 h-4 text-sky-600 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>NTA Dependency: 74.7% of Operating Income</span>
               </div>
               <p className="text-gray-700 text-xs sm:text-sm leading-relaxed">
                 National Tax Allotment (₱264.55M) continues to be the
@@ -1144,21 +1363,27 @@ export default function BudgetDashboard() {
 
             <div className="bg-white border border-emerald-200 rounded-2xl p-5 shadow-xs">
               <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm mb-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>🏪 Business Tax Outpaces Property Tax</span>
+                <CheckCircle2
+                  className="w-4 h-4 text-emerald-600 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>Business Tax Outpaces Property Tax</span>
               </div>
               <p className="text-gray-700 text-xs sm:text-sm leading-relaxed">
                 Local business tax generated <strong>₱38.24M</strong>, making it
-                Morong's single largest local revenue generator. This exceeded
-                combined Real Property Tax collections (₱24.40M combined across
-                the General Fund and Special Education Fund).
+                Morong&apos;s single largest local revenue generator. This
+                exceeded combined Real Property Tax collections (₱24.40M
+                combined across the General Fund and Special Education Fund).
               </p>
             </div>
 
             <div className="bg-white border border-purple-200 rounded-2xl p-5 shadow-xs">
               <div className="flex items-center gap-2 text-purple-800 font-bold text-sm mb-2">
-                <Heart className="w-4 h-4 text-purple-600" />
-                <span>🏥 Health Prioritized in Social Spending (54.2%)</span>
+                <Heart
+                  className="w-4 h-4 text-purple-600 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>Health Prioritized in Social Spending (54.2%)</span>
               </div>
               <p className="text-gray-700 text-xs sm:text-sm leading-relaxed">
                 Out of ₱43.56M dedicated to social services, more than half—
@@ -1171,8 +1396,11 @@ export default function BudgetDashboard() {
 
             <div className="bg-white border border-amber-200 rounded-2xl p-5 shadow-xs">
               <div className="flex items-center gap-2 text-amber-800 font-bold text-sm mb-2">
-                <Coins className="w-4 h-4 text-amber-600" />
-                <span>🏗️ ₱52.59M Capital Investments & Liquid Solvency</span>
+                <Coins
+                  className="w-4 h-4 text-amber-600 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>₱52.59M Capital Investments &amp; Liquid Solvency</span>
               </div>
               <p className="text-gray-700 text-xs sm:text-sm leading-relaxed">
                 The municipality mobilized ₱52.59M directly for Property, Plant,
@@ -1184,7 +1412,10 @@ export default function BudgetDashboard() {
           </div>
 
           <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 text-xs sm:text-sm text-blue-900 flex items-start gap-3">
-            <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+            <Info
+              className="w-5 h-5 text-blue-600 shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
             <div>
               <span className="font-bold">
                 About the Statement of Receipts and Expenditures (SRE):

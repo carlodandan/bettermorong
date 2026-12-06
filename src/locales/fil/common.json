@@ -1,6 +1,12 @@
 {
   "site_name": "BetterMorong",
   "site_description": "Bayan ng Morong, Rizal — Mga Serbisyo at Portal para sa Mamamayan",
+  "accessibility": {
+    "skipToMain": "Tumalon sa pangunahing nilalaman",
+    "selectLanguage": "Pumili ng wika",
+    "openMenu": "Buksan ang pangunahing menu",
+    "closeMenu": "Isara ang pangunahing menu"
+  },
   "hero": {
     "title": "Maligayang Pagdating sa BetterMorong",
     "subtitle": "Portal para sa mamamayan upang mabilis na mahanap ang mga pampublikong serbisyo, opisina, at impormasyon sa Morong, Rizal",

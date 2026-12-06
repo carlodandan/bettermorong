@@ -34,7 +34,7 @@ export default function Sitemap() {
     {
       id: 'main',
       title: 'Main Pages & Portals',
-      icon: <Compass className="w-5 h-5 text-primary-700" />,
+      icon: <Compass className="w-5 h-5 text-primary-700" aria-hidden="true" />,
       description: 'Core navigation and search entry points for BetterMorong.',
       links: [
         {
@@ -82,7 +82,7 @@ export default function Sitemap() {
     {
       id: 'services',
       title: 'Municipal Services & Information',
-      icon: <Layers className="w-5 h-5 text-primary-700" />,
+      icon: <Layers className="w-5 h-5 text-primary-700" aria-hidden="true" />,
       description:
         'Official citizen guides, requirements, processing steps, and fees across 10 municipal service categories.',
       links: [
@@ -158,7 +158,9 @@ export default function Sitemap() {
     {
       id: 'government',
       title: 'Local Government & Public Records',
-      icon: <Building2 className="w-5 h-5 text-primary-700" />,
+      icon: (
+        <Building2 className="w-5 h-5 text-primary-700" aria-hidden="true" />
+      ),
       description:
         'Municipal leadership, codified local legislation, full disclosure reports, and municipal profile.',
       links: [
@@ -233,7 +235,9 @@ export default function Sitemap() {
     {
       id: 'resources',
       title: 'Civic, Emergency & National Resources',
-      icon: <PhoneCall className="w-5 h-5 text-primary-700" />,
+      icon: (
+        <PhoneCall className="w-5 h-5 text-primary-700" aria-hidden="true" />
+      ),
       description:
         '24/7 emergency hotlines, Philippine public holidays, and verified national government open-data portals.',
       links: [
@@ -296,7 +300,9 @@ export default function Sitemap() {
 
         <TransparencyHeroBanner
           badge="Portal Navigation & Directory Map"
-          badgeIcon={<Compass className="w-3.5 h-3.5 text-blue-300" />}
+          badgeIcon={
+            <Compass className="w-3.5 h-3.5 text-blue-300" aria-hidden="true" />
+          }
           title="Sitemap & Index"
           description="A complete directory of all municipal frontline services, local government departments, transparency disclosures, and civic resources across Morong, Rizal."
           tags={[
@@ -312,18 +318,21 @@ export default function Sitemap() {
         />
 
         {/* Quick-Jump Section Pills */}
-        <div className="mb-8 p-4 bg-white rounded-xl border border-gray-200 flex flex-wrap items-center gap-2 text-xs font-medium text-gray-600 shadow-2xs">
+        <nav
+          aria-label="Sitemap sections"
+          className="mb-8 p-4 bg-white rounded-xl border border-gray-200 flex flex-wrap items-center gap-2 text-xs font-medium text-gray-600 shadow-2xs"
+        >
           <span className="font-semibold text-gray-700 mr-1">Jump to:</span>
           {sections.map(section => (
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="px-3 py-1.5 rounded-md bg-gray-100 hover:bg-primary-50 hover:text-primary-700 hover:border-primary-200 border border-transparent transition-colors"
+              className="px-3.5 py-2 min-h-[36px] inline-flex items-center rounded-md bg-gray-100 hover:bg-primary-50 hover:text-primary-700 hover:border-primary-200 border border-transparent transition-colors"
             >
               {section.title}
             </a>
           ))}
-        </div>
+        </nav>
 
         {/* Main Content Sections */}
         <div className="space-y-12">
@@ -331,12 +340,15 @@ export default function Sitemap() {
             <section
               key={section.id}
               id={section.id}
-              className="scroll-mt-6 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 shadow-xs"
+              className="scroll-mt-28 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 shadow-xs"
             >
               {/* Section Header */}
               <div className="flex items-start justify-between gap-4 mb-6 pb-5 border-b border-gray-100">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-primary-50 text-primary-700 border border-primary-100">
+                  <div
+                    className="p-2.5 rounded-xl bg-primary-50 text-primary-700 border border-primary-100 shrink-0"
+                    aria-hidden="true"
+                  >
                     {section.icon}
                   </div>
                   <div>
@@ -348,7 +360,7 @@ export default function Sitemap() {
                     </p>
                   </div>
                 </div>
-                <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">
+                <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 shrink-0">
                   {section.links.length} pages
                 </span>
               </div>
@@ -369,7 +381,10 @@ export default function Sitemap() {
                             </span>
                           )}
                         </div>
-                        <div className="shrink-0 text-gray-400 group-hover:text-primary-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                        <div
+                          className="shrink-0 text-gray-500 group-hover:text-primary-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                          aria-hidden="true"
+                        >
                           {link.isExternal ? (
                             <ExternalLink className="w-4 h-4" />
                           ) : (
@@ -380,7 +395,7 @@ export default function Sitemap() {
                       <p className="text-sm text-gray-600 leading-relaxed grow">
                         {link.description}
                       </p>
-                      <div className="mt-3 pt-2.5 border-t border-gray-100/80 flex items-center justify-between text-xs font-mono text-gray-400 group-hover:text-primary-600 transition-colors">
+                      <div className="mt-3 pt-2.5 border-t border-gray-100/80 flex items-center justify-between text-xs font-mono text-gray-600 group-hover:text-primary-700 transition-colors">
                         <span className="truncate">{link.url}</span>
                       </div>
                     </>
@@ -410,15 +425,15 @@ export default function Sitemap() {
           ))}
 
           {/* Bottom Civic Call-to-Action Card */}
-          <div className="bg-primary-900 rounded-2xl p-8 md:p-10 text-white relative overflow-hidden shadow-lg border border-primary-800">
+          <div className="bg-primary-900 rounded-2xl p-6 sm:p-8 md:p-10 text-white relative overflow-hidden shadow-lg border border-primary-800">
             <div className="relative z-10 max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary-800/80 text-yellow-300 border border-yellow-300/20 mb-4">
-                <Phone className="w-3.5 h-3.5" />
+                <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>24/7 Frontline Citizen Support</span>
               </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+              <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
                 Looking for Immediate Emergency Assistance?
-              </h3>
+              </h2>
               <p className="mt-2 text-sm md:text-base text-primary-100 leading-relaxed">
                 If you require urgent medical, police, fire, or disaster
                 response in Morong, access our direct municipal dispatch
@@ -427,16 +442,16 @@ export default function Sitemap() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   to="/philippines-hotlines"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm bg-yellow-400 text-gray-950 hover:bg-yellow-300 transition-colors shadow-xs"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg font-semibold text-sm bg-yellow-400 text-gray-950 hover:bg-yellow-300 transition-colors shadow-xs"
                 >
-                  <PhoneCall className="w-4 h-4" />
+                  <PhoneCall className="w-4 h-4" aria-hidden="true" />
                   <span>Emergency Hotlines Directory</span>
                 </Link>
                 <Link
                   to="/search"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg font-semibold text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors"
                 >
-                  <Search className="w-4 h-4" />
+                  <Search className="w-4 h-4" aria-hidden="true" />
                   <span>Search Portal</span>
                 </Link>
               </div>

@@ -43,28 +43,37 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
   const breadcrumbItems = items || generateBreadcrumbs();
 
   return (
-    <nav
-      className={`flex items-center space-x-1 text-sm text-gray-600 ${className}`}
-      aria-label="Breadcrumb"
-    >
-      {breadcrumbItems.map((item, index) => (
-        <React.Fragment key={index}>
-          {index === 0 && <Home className="h-4 w-4" />}
-          {index > 0 && <ChevronRight className="h-4 w-4 text-gray-400" />}
-          {item.href ? (
-            <Link
-              to={item.href}
-              className="hover:text-primary-600 transition-colors duration-200"
-            >
-              {item.label.charAt(0).toUpperCase() + item.label.slice(1)}
-            </Link>
-          ) : (
-            <span className="text-gray-900 font-medium" aria-current="page">
-              {item.label.charAt(0).toUpperCase() + item.label.slice(1)}
-            </span>
-          )}
-        </React.Fragment>
-      ))}
+    <nav className={className} aria-label="Breadcrumb">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-gray-600">
+        {breadcrumbItems.map((item, index) => (
+          <li key={index} className="inline-flex items-center gap-1.5 min-w-0">
+            {index === 0 && (
+              <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
+            )}
+            {index > 0 && (
+              <ChevronRight
+                className="h-4 w-4 text-gray-500 shrink-0"
+                aria-hidden="true"
+              />
+            )}
+            {item.href ? (
+              <Link
+                to={item.href}
+                className="hover:text-primary-700 transition-colors duration-200 py-0.5 rounded"
+              >
+                {item.label.charAt(0).toUpperCase() + item.label.slice(1)}
+              </Link>
+            ) : (
+              <span
+                className="text-gray-900 font-medium break-words"
+                aria-current="page"
+              >
+                {item.label.charAt(0).toUpperCase() + item.label.slice(1)}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
     </nav>
   );
 };
