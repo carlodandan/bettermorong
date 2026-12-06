@@ -80,8 +80,8 @@
   --color-gray-200: #e9ecef;
   --color-gray-300: #dee2e6;
   --color-gray-400: #ced4da;
-  --color-gray-500: #adb5bd;
-  --color-gray-600: #868e96;
+  --color-gray-500: #636b73;
+  --color-gray-600: #525860;
   --color-gray-700: #495057;
   --color-gray-800: #343a40;
   --color-gray-900: #212529;
@@ -115,9 +115,76 @@
   --font-mono: var(--font-kapwa-mono);
 }
 
+/* Global accessibility, reflow, and focus defaults */
+@layer base {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+
+  body {
+    overflow-wrap: break-word;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  :where(
+    a:any-link,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]
+  ):focus-visible {
+    outline: 2px solid var(--color-primary-600, #0052bc);
+    outline-offset: 2px;
+  }
+}
+
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-primary-800, #00295e);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.25);
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Checklist styling */
 .task-list-item {
-  @apply text-base text-gray-700 leading-relaxed relative flex items-start gap-3 font-sans rounded-md mb-5 transition-all duration-200 border border-transparent cursor-pointer items-center;
+  @apply text-base text-gray-700 leading-relaxed relative flex items-start gap-3 font-sans rounded-md mb-5 transition-all duration-200 border border-transparent cursor-pointer;
 }
 
 /* Sticky table styling */
@@ -130,10 +197,20 @@
   position: sticky;
   left: 0;
   z-index: 10;
-  width: var(--first-col-width, 12rem);
-  min-width: var(--first-col-width, 12rem);
+  width: 9rem;
+  min-width: 9rem;
+  max-width: 12rem;
   background-color: white;
   border-right: 2px solid #9ca3af;
+}
+
+@media (min-width: 640px) {
+  .sticky-table th:first-child,
+  .sticky-table td:first-child {
+    width: var(--first-col-width, 12rem);
+    min-width: var(--first-col-width, 12rem);
+    max-width: none;
+  }
 }
 
 .sticky-table thead th:first-child {

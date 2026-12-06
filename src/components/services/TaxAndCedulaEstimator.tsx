@@ -37,6 +37,10 @@ export default function TaxAndCedulaEstimator({
   const delinquentMonthsId = useId();
   const rptAssessedId = useId();
   const promptDiscountId = useId();
+  const cedulaTabId = useId();
+  const rptTabId = useId();
+  const cedulaPanelId = useId();
+  const rptPanelId = useId();
 
   // Tab 1: Cedula State
   const [grossIncome, setGrossIncome] = useState<number>(300000);
@@ -102,13 +106,13 @@ export default function TaxAndCedulaEstimator({
       <div className="bg-linear-to-r from-blue-900 via-primary-800 to-primary-700 text-white p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-white/10 rounded-lg">
+            <div className="p-2 bg-white/10 rounded-lg" aria-hidden="true">
               <Calculator className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h3 className="text-lg font-bold">
+              <h2 className="text-lg font-bold">
                 {t('estimator.title', 'Morong Municipal Tax & Fee Estimator')}
-              </h3>
+              </h2>
               <p className="text-xs text-blue-100">
                 {t(
                   'estimator.subtitle',
@@ -118,7 +122,7 @@ export default function TaxAndCedulaEstimator({
             </div>
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 border border-white/20 rounded-full text-xs font-medium text-emerald-200 shrink-0 self-start sm:self-auto">
-            <ShieldCheck className="w-3.5 h-3.5" />
+            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             <span>
               {t('estimator.privacyBadge', '100% Client-Side • Private')}
             </span>
@@ -126,29 +130,41 @@ export default function TaxAndCedulaEstimator({
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex gap-2 mt-5 border-b border-white/20 pb-0">
+        <div
+          role="tablist"
+          aria-label="Tax estimator modes"
+          className="flex flex-wrap gap-2 mt-5 border-b border-white/20 pb-0"
+        >
           <button
+            id={cedulaTabId}
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'cedula'}
+            aria-controls={cedulaPanelId}
             onClick={() => setActiveTab('cedula')}
-            className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-lg transition border-b-2 cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-xs sm:text-sm font-semibold rounded-t-lg transition border-b-2 cursor-pointer ${
               activeTab === 'cedula'
                 ? 'bg-white text-gray-900 border-white shadow-xs'
                 : 'text-blue-100 hover:text-white border-transparent hover:bg-white/10'
             }`}
           >
-            <UserCheck className="w-4 h-4" />
+            <UserCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{t('estimator.tabCedula', 'Individual Cedula (CTC)')}</span>
           </button>
           <button
+            id={rptTabId}
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'rpt'}
+            aria-controls={rptPanelId}
             onClick={() => setActiveTab('rpt')}
-            className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-lg transition border-b-2 cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-xs sm:text-sm font-semibold rounded-t-lg transition border-b-2 cursor-pointer ${
               activeTab === 'rpt'
                 ? 'bg-white text-gray-900 border-white shadow-xs'
                 : 'text-blue-100 hover:text-white border-transparent hover:bg-white/10'
             }`}
           >
-            <Building className="w-4 h-4" />
+            <Building className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{t('estimator.tabRpt', 'Real Property Tax (Amilyar)')}</span>
           </button>
         </div>
@@ -158,12 +174,17 @@ export default function TaxAndCedulaEstimator({
       <div className="p-5 sm:p-6">
         {/* Tab 1: Cedula Estimator */}
         {activeTab === 'cedula' && (
-          <div className="space-y-6">
+          <div
+            id={cedulaPanelId}
+            role="tabpanel"
+            aria-labelledby={cedulaTabId}
+            className="space-y-6"
+          >
             <div className="flex flex-col lg:flex-row gap-6">
               {/* Left Column: Form Inputs */}
               <div className="flex-1 space-y-4">
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
                     <label
                       htmlFor={incomeInputId}
                       className="text-xs font-bold text-gray-800 uppercase tracking-wide"
@@ -173,12 +194,15 @@ export default function TaxAndCedulaEstimator({
                         'Annual Gross Earnings / Salary (Preceding Year)'
                       )}
                     </label>
-                    <span className="text-[11px] text-gray-500">
+                    <span className="text-[11px] text-gray-600">
                       ₱1.00 per ₱1,000 income
                     </span>
                   </div>
                   <div className="mt-1 relative rounded-lg shadow-2xs">
-                    <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 font-semibold text-sm">
+                    <span
+                      className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-600 font-semibold text-sm"
+                      aria-hidden="true"
+                    >
                       ₱
                     </span>
                     <input
@@ -190,13 +214,13 @@ export default function TaxAndCedulaEstimator({
                       onChange={e =>
                         setGrossIncome(Number(e.target.value) || 0)
                       }
-                      className="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                      className="w-full pl-8 pr-4 py-2.5 min-h-[42px] border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                       placeholder="e.g. 300000"
                     />
                   </div>
                   {/* Preset quick buttons */}
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    <span className="text-[11px] text-gray-500 self-center mr-1">
+                  <div className="flex flex-wrap items-center gap-2 mt-2.5">
+                    <span className="text-xs text-gray-600 font-medium mr-1">
                       {t('estimator.presets', 'Presets:')}
                     </span>
                     {[
@@ -209,7 +233,7 @@ export default function TaxAndCedulaEstimator({
                         key={preset.val}
                         type="button"
                         onClick={() => setGrossIncome(preset.val)}
-                        className="text-[11px] px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition cursor-pointer"
+                        className="text-xs px-3 py-1.5 min-h-[34px] rounded-md bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium transition cursor-pointer"
                       >
                         {preset.label}
                       </button>
@@ -219,7 +243,7 @@ export default function TaxAndCedulaEstimator({
 
                 {/* Optional Property Assessed Value */}
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
                     <label
                       htmlFor={propertyAssessedId}
                       className="text-xs font-bold text-gray-800 uppercase tracking-wide"
@@ -229,12 +253,15 @@ export default function TaxAndCedulaEstimator({
                         'Real Property Owned in PH (Assessed Value, Optional)'
                       )}
                     </label>
-                    <span className="text-[11px] text-gray-500">
+                    <span className="text-[11px] text-gray-600">
                       ₱1.00 per ₱1,000 value
                     </span>
                   </div>
                   <div className="mt-1 relative rounded-lg shadow-2xs">
-                    <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 font-semibold text-sm">
+                    <span
+                      className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-600 font-semibold text-sm"
+                      aria-hidden="true"
+                    >
                       ₱
                     </span>
                     <input
@@ -246,25 +273,25 @@ export default function TaxAndCedulaEstimator({
                       onChange={e =>
                         setCedulaPropertyAssessed(Number(e.target.value) || 0)
                       }
-                      className="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                      className="w-full pl-8 pr-4 py-2.5 min-h-[42px] border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                       placeholder="0 if none"
                     />
                   </div>
                 </div>
 
                 {/* Late Payment Toggle */}
-                <div className="p-3 bg-gray-50 border border-gray-200 rounded-xl space-y-2">
+                <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-xl space-y-2">
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor={latePaymentId}
-                      className="text-xs font-semibold text-gray-800 flex items-center gap-1.5 cursor-pointer"
+                      className="text-xs sm:text-sm font-semibold text-gray-800 flex items-center gap-2 cursor-pointer min-h-[36px]"
                     >
                       <input
                         id={latePaymentId}
                         type="checkbox"
                         checked={isLatePayment}
                         onChange={e => setIsLatePayment(e.target.checked)}
-                        className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-4 h-4"
+                        className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-4 h-4 shrink-0"
                       />
                       <span>
                         {t(
@@ -276,10 +303,10 @@ export default function TaxAndCedulaEstimator({
                   </div>
 
                   {isLatePayment && (
-                    <div className="pl-6 pt-1 flex items-center gap-3">
+                    <div className="pl-6 pt-1 flex flex-wrap items-center gap-3">
                       <label
                         htmlFor={delinquentMonthsId}
-                        className="text-xs text-gray-600 font-medium"
+                        className="text-xs text-gray-700 font-medium"
                       >
                         {t('estimator.delinquentMonths', 'Months Delayed:')}
                       </label>
@@ -289,7 +316,7 @@ export default function TaxAndCedulaEstimator({
                         onChange={e =>
                           setDelinquentMonths(Number(e.target.value))
                         }
-                        className="text-xs border border-gray-300 rounded-md py-1 px-2 text-gray-900 bg-white"
+                        className="text-xs border border-gray-300 rounded-md py-1.5 px-2.5 min-h-[36px] text-gray-900 bg-white"
                       >
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(m => (
                           <option key={m} value={m}>
@@ -304,9 +331,9 @@ export default function TaxAndCedulaEstimator({
                 <button
                   type="button"
                   onClick={handleResetCedula}
-                  className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-red-600 font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs text-gray-600 hover:text-red-700 hover:bg-red-50 px-2.5 py-1.5 -ml-2.5 min-h-[36px] rounded-lg font-medium cursor-pointer transition-colors"
                 >
-                  <RotateCcw className="w-3 h-3" />
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{t('estimator.resetValues', 'Reset to defaults')}</span>
                 </button>
               </div>
@@ -316,7 +343,10 @@ export default function TaxAndCedulaEstimator({
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-blue-200">
                     <span className="text-xs font-bold uppercase text-blue-900 flex items-center gap-1.5">
-                      <Receipt className="w-4 h-4 text-primary-700" />
+                      <Receipt
+                        className="w-4 h-4 text-primary-700"
+                        aria-hidden="true"
+                      />
                       {t('estimator.statutoryBreakdown', 'Itemized Breakdown')}
                     </span>
                     <span className="text-[11px] text-blue-800 font-medium">
@@ -325,54 +355,54 @@ export default function TaxAndCedulaEstimator({
                   </div>
 
                   <dl className="divide-y divide-blue-100 text-xs sm:text-sm py-2">
-                    <div className="py-2 flex justify-between">
+                    <div className="py-2 flex justify-between gap-2">
                       <dt className="text-gray-700">
                         {t('estimator.basicTax', 'Basic Community Tax')}
                       </dt>
-                      <dd className="font-semibold text-gray-900">
+                      <dd className="font-semibold text-gray-900 shrink-0">
                         {formatPhp(BASIC_COMMUNITY_TAX)}
                       </dd>
                     </div>
-                    <div className="py-2 flex justify-between">
+                    <div className="py-2 flex justify-between gap-2">
                       <dt className="text-gray-700">
                         {t(
                           'estimator.incomeAdditional',
                           'Income Component (₱1/₱1,000)'
                         )}
                         {additionalIncomeTax >= 5000 && (
-                          <span className="text-[10px] text-amber-700 font-bold ml-1 bg-amber-100 px-1 py-0.2 rounded">
+                          <span className="text-[10px] text-amber-800 font-bold ml-1 bg-amber-100 px-1.5 py-0.5 rounded">
                             {t('estimator.maxCap', 'MAX CAP')}
                           </span>
                         )}
                       </dt>
-                      <dd className="font-semibold text-gray-900">
+                      <dd className="font-semibold text-gray-900 shrink-0">
                         {formatPhp(additionalIncomeTax)}
                       </dd>
                     </div>
                     {additionalPropertyTax > 0 && (
-                      <div className="py-2 flex justify-between">
+                      <div className="py-2 flex justify-between gap-2">
                         <dt className="text-gray-700">
                           {t(
                             'estimator.propertyAdditional',
                             'Real Property Component'
                           )}
                         </dt>
-                        <dd className="font-semibold text-gray-900">
+                        <dd className="font-semibold text-gray-900 shrink-0">
                           {formatPhp(additionalPropertyTax)}
                         </dd>
                       </div>
                     )}
-                    <div className="py-2 flex justify-between font-medium text-gray-800">
+                    <div className="py-2 flex justify-between gap-2 font-medium text-gray-800">
                       <dt>{t('estimator.subtotal', 'Tax Subtotal')}</dt>
-                      <dd>{formatPhp(cedulaSubtotal)}</dd>
+                      <dd className="shrink-0">{formatPhp(cedulaSubtotal)}</dd>
                     </div>
                     {isLatePayment && (
-                      <div className="py-2 flex justify-between text-red-700">
+                      <div className="py-2 flex justify-between gap-2 text-red-700">
                         <dt>
                           {t('estimator.penalty', 'Late Interest (2%/mo)')} (
                           {delinquentMonths * 2}%)
                         </dt>
-                        <dd className="font-semibold">
+                        <dd className="font-semibold shrink-0">
                           +{formatPhp(cedulaPenalty)}
                         </dd>
                       </div>
@@ -381,7 +411,7 @@ export default function TaxAndCedulaEstimator({
                 </div>
 
                 <div className="pt-4 border-t border-blue-200 mt-4">
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline justify-between gap-2 flex-wrap">
                     <span className="text-xs font-bold text-gray-700 uppercase">
                       {t('estimator.estimatedDue', 'Estimated Total Due')}
                     </span>
@@ -389,7 +419,7 @@ export default function TaxAndCedulaEstimator({
                       {formatPhp(cedulaTotal)}
                     </span>
                   </div>
-                  <p className="text-[11px] text-gray-500 mt-1">
+                  <p className="text-[11px] text-gray-600 mt-1">
                     {t(
                       'estimator.cedulaNote',
                       'Statutory maximum additional tax on income is capped at ₱5,000.00 by law.'
@@ -403,7 +433,12 @@ export default function TaxAndCedulaEstimator({
 
         {/* Tab 2: Real Property Tax (Amilyar) Estimator */}
         {activeTab === 'rpt' && (
-          <div className="space-y-6">
+          <div
+            id={rptPanelId}
+            role="tabpanel"
+            aria-labelledby={rptTabId}
+            className="space-y-6"
+          >
             <div className="flex flex-col lg:flex-row gap-6">
               {/* Left Column: Form Inputs */}
               <div className="flex-1 space-y-4">
@@ -420,7 +455,10 @@ export default function TaxAndCedulaEstimator({
                     </label>
                   </div>
                   <div className="mt-1 relative rounded-lg shadow-2xs">
-                    <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 font-semibold text-sm">
+                    <span
+                      className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-600 font-semibold text-sm"
+                      aria-hidden="true"
+                    >
                       ₱
                     </span>
                     <input
@@ -432,14 +470,17 @@ export default function TaxAndCedulaEstimator({
                       onChange={e =>
                         setRptAssessedValue(Number(e.target.value) || 0)
                       }
-                      className="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                      className="w-full pl-8 pr-4 py-2.5 min-h-[42px] border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                       placeholder="e.g. 250000"
                     />
                   </div>
 
                   {/* Informational Tooltip Box explaining Assessed Value */}
                   <div className="mt-2.5 p-3 bg-blue-50/80 border border-blue-200 rounded-lg flex items-start gap-2 text-xs text-blue-900">
-                    <Info className="w-4 h-4 text-primary-700 shrink-0 mt-0.5" />
+                    <Info
+                      className="w-4 h-4 text-primary-700 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
                     <div>
                       <p className="font-semibold">
                         {t(
@@ -457,8 +498,8 @@ export default function TaxAndCedulaEstimator({
                   </div>
 
                   {/* Quick-fill presets for RPT */}
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    <span className="text-[11px] text-gray-500 self-center mr-1">
+                  <div className="flex flex-wrap items-center gap-2 mt-2.5">
+                    <span className="text-xs text-gray-600 font-medium mr-1">
                       {t('estimator.presets', 'Presets:')}
                     </span>
                     {[
@@ -471,7 +512,7 @@ export default function TaxAndCedulaEstimator({
                         key={preset.val}
                         type="button"
                         onClick={() => setRptAssessedValue(preset.val)}
-                        className="text-[11px] px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition cursor-pointer"
+                        className="text-xs px-3 py-1.5 min-h-[34px] rounded-md bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium transition cursor-pointer"
                       >
                         {preset.label}
                       </button>
@@ -480,26 +521,26 @@ export default function TaxAndCedulaEstimator({
                 </div>
 
                 {/* Prompt Payment Discount Toggle */}
-                <div className="p-3 bg-gray-50 border border-gray-200 rounded-xl">
+                <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-xl">
                   <label
                     htmlFor={promptDiscountId}
-                    className="flex items-start gap-2 cursor-pointer"
+                    className="flex items-start gap-2.5 cursor-pointer"
                   >
                     <input
                       id={promptDiscountId}
                       type="checkbox"
                       checked={applyPromptDiscount}
                       onChange={e => setApplyPromptDiscount(e.target.checked)}
-                      className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-4 h-4 mt-0.5"
+                      className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-4 h-4 mt-0.5 shrink-0"
                     />
                     <div>
-                      <span className="text-xs font-semibold text-gray-900">
+                      <span className="text-xs sm:text-sm font-semibold text-gray-900">
                         {t(
                           'estimator.promptDiscountLabel',
                           'Apply Prompt Payment Discount (10% standard early payment)'
                         )}
                       </span>
-                      <p className="text-[11px] text-gray-500 mt-0.5">
+                      <p className="text-[11px] text-gray-600 mt-0.5">
                         {t(
                           'estimator.promptDiscountHelp',
                           'Granted by the LGU when full annual amilyar or quarterly dues are settled on or before statutory due dates.'
@@ -512,9 +553,9 @@ export default function TaxAndCedulaEstimator({
                 <button
                   type="button"
                   onClick={handleResetRpt}
-                  className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-red-600 font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs text-gray-600 hover:text-red-700 hover:bg-red-50 px-2.5 py-1.5 -ml-2.5 min-h-[36px] rounded-lg font-medium cursor-pointer transition-colors"
                 >
-                  <RotateCcw className="w-3 h-3" />
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{t('estimator.resetValues', 'Reset to defaults')}</span>
                 </button>
               </div>
@@ -524,55 +565,58 @@ export default function TaxAndCedulaEstimator({
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-blue-200">
                     <span className="text-xs font-bold uppercase text-blue-900 flex items-center gap-1.5">
-                      <Receipt className="w-4 h-4 text-primary-700" />
+                      <Receipt
+                        className="w-4 h-4 text-primary-700"
+                        aria-hidden="true"
+                      />
                       {t('estimator.statutoryBreakdown', 'Itemized Breakdown')}
                     </span>
                     <span className="text-[11px] text-blue-800 font-medium">
-                      RA 7160 Sec. 233 & 235
+                      RA 7160 Sec. 233 &amp; 235
                     </span>
                   </div>
 
                   <dl className="divide-y divide-blue-100 text-xs sm:text-sm py-2">
-                    <div className="py-2 flex justify-between">
+                    <div className="py-2 flex justify-between gap-2">
                       <dt className="text-gray-700">
                         {t(
                           'estimator.basicRpt',
                           'Basic Real Property Tax (1%)'
                         )}
                       </dt>
-                      <dd className="font-semibold text-gray-900">
+                      <dd className="font-semibold text-gray-900 shrink-0">
                         {formatPhp(basicRptAmount)}
                       </dd>
                     </div>
-                    <div className="py-2 flex justify-between">
+                    <div className="py-2 flex justify-between gap-2">
                       <dt className="text-gray-700">
                         {t(
                           'estimator.sef',
                           'Special Education Fund / SEF (1%)'
                         )}
                       </dt>
-                      <dd className="font-semibold text-gray-900">
+                      <dd className="font-semibold text-gray-900 shrink-0">
                         {formatPhp(sefAmount)}
                       </dd>
                     </div>
-                    <div className="py-2 flex justify-between font-medium text-gray-800">
+                    <div className="py-2 flex justify-between gap-2 font-medium text-gray-800">
                       <dt>
                         {t(
                           'estimator.annualGross',
                           'Annual Standard Subtotal (2%)'
                         )}
                       </dt>
-                      <dd>{formatPhp(rptGrossTotal)}</dd>
+                      <dd className="shrink-0">{formatPhp(rptGrossTotal)}</dd>
                     </div>
                     {applyPromptDiscount && (
-                      <div className="py-2 flex justify-between text-emerald-700">
+                      <div className="py-2 flex justify-between gap-2 text-emerald-700">
                         <dt>
                           {t(
                             'estimator.promptDiscount',
                             'Early Payment Discount (10%)'
                           )}
                         </dt>
-                        <dd className="font-semibold">
+                        <dd className="font-semibold shrink-0">
                           -{formatPhp(discountAmount)}
                         </dd>
                       </div>
@@ -581,13 +625,13 @@ export default function TaxAndCedulaEstimator({
 
                   {/* Quarterly Breakdown Schedule */}
                   <div className="mt-3 p-3 bg-white/80 border border-blue-200 rounded-lg text-xs">
-                    <span className="font-bold text-gray-800 block mb-1">
+                    <span className="font-bold text-gray-800 block mb-1.5">
                       {t(
                         'estimator.quarterlyInstallments',
                         'Quarterly Installment Schedule (4 Quarters):'
                       )}
                     </span>
-                    <div className="grid grid-cols-2 gap-1.5 text-[11px] text-gray-600">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-gray-700">
                       <div>
                         Q1 (on/before Mar 31):{' '}
                         <strong className="text-gray-900">
@@ -617,7 +661,7 @@ export default function TaxAndCedulaEstimator({
                 </div>
 
                 <div className="pt-4 border-t border-blue-200 mt-4">
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline justify-between gap-2 flex-wrap">
                     <span className="text-xs font-bold text-gray-700 uppercase">
                       {t('estimator.netAnnualTax', 'Net Annual Amilyar Due')}
                     </span>
@@ -633,7 +677,10 @@ export default function TaxAndCedulaEstimator({
 
         {/* Official Assessment Disclaimer */}
         <div className="mt-6 p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-2.5 text-xs text-amber-900">
-          <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+          <AlertCircle
+            className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
           <p className="leading-relaxed">
             <strong>
               {t('estimator.disclaimerTitle', 'Official Disclaimer:')}{' '}

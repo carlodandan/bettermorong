@@ -35,15 +35,23 @@ export default function TransparencyHeroBanner({
 }: TransparencyHeroBannerProps) {
   return (
     <div
-      className={`bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden mb-8 ${className}`}
+      className={`bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-5 sm:p-8 shadow-md relative overflow-hidden mb-8 ${className}`}
     >
       {/* Ambient background glow */}
-      <div className="absolute -right-16 -bottom-16 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div
+        className="absolute -right-16 -bottom-16 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10">
         {/* Pill Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold text-blue-200 mb-3 border border-white/10">
-          {badgeIcon || <ShieldCheck className="w-3.5 h-3.5 text-blue-300" />}
+          {badgeIcon || (
+            <ShieldCheck
+              className="w-3.5 h-3.5 text-blue-300"
+              aria-hidden="true"
+            />
+          )}
           <span>{badge}</span>
         </div>
 
@@ -80,10 +88,12 @@ export default function TransparencyHeroBanner({
                 href={action.href}
                 target={action.external ? '_blank' : undefined}
                 rel={action.external ? 'noopener noreferrer' : undefined}
-                className="inline-flex items-center gap-1 text-blue-300 hover:text-white transition-colors underline ml-auto font-medium"
+                className="inline-flex items-center gap-1 text-blue-200 hover:text-white transition-colors underline sm:ml-auto font-medium py-1"
               >
                 <span>{action.label}</span>
-                {action.external && <ExternalLink className="w-3 h-3" />}
+                {action.external && (
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                )}
               </a>
             )}
           </div>

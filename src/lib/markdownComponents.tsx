@@ -61,14 +61,17 @@ function InteractiveTaskListItem({
 
   return (
     <li
-      className={`task-list-item group flex items-start gap-3 py-2 px-3 rounded-xl transition-all duration-150 border cursor-pointer select-none my-1.5 ${
-        isNested ? 'ml-6' : ''
+      className={`task-list-item group flex items-start gap-3 py-2.5 px-3 rounded-xl transition-all duration-150 border cursor-pointer select-none my-1.5 ${
+        isNested ? 'ml-4 sm:ml-6' : ''
       } ${
         isChecked
           ? 'bg-emerald-50/70 border-emerald-200/80 text-gray-700'
           : 'bg-white hover:bg-gray-50 border-gray-200 text-gray-900'
       } ${className || ''}`}
-      onClick={() => toggleItem(itemId)}
+      onClick={e => {
+        if ((e.target as HTMLElement).closest('a')) return;
+        toggleItem(itemId);
+      }}
       {...props}
     >
       {/* Printed state (black & white on paper) */}
@@ -85,31 +88,24 @@ function InteractiveTaskListItem({
         role="checkbox"
         aria-checked={isChecked}
         aria-label={`Mark as ${isChecked ? 'not ready' : 'ready'}: ${rawText}`}
-        tabIndex={0}
         onClick={e => {
           e.stopPropagation();
           toggleItem(itemId);
         }}
-        onKeyDown={e => {
-          if (e.key === ' ' || e.key === 'Enter') {
-            e.preventDefault();
-            e.stopPropagation();
-            toggleItem(itemId);
-          }
-        }}
-        className={`print:hidden mt-0.5 w-5 h-5 rounded-md flex items-center justify-center transition-all shrink-0 border cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1 ${
+        className={`print:hidden mt-0.5 w-6 h-6 rounded-md flex items-center justify-center transition-all shrink-0 border cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-1 ${
           isChecked
             ? 'bg-emerald-600 border-emerald-600 text-white shadow-2xs'
-            : 'border-gray-300 bg-white hover:border-emerald-500 text-transparent'
+            : 'border-gray-400 bg-white hover:border-emerald-600 text-transparent'
         }`}
       >
         <Check
           className={`w-3.5 h-3.5 stroke-[3] ${isChecked ? 'block' : 'hidden'}`}
+          aria-hidden="true"
         />
       </button>
 
       <div
-        className={`flex-1 text-sm md:text-base leading-relaxed ${
+        className={`flex-1 text-sm md:text-base leading-relaxed min-w-0 ${
           isChecked
             ? 'line-through text-gray-500 print:text-black print:no-underline'
             : 'text-gray-900'
@@ -404,7 +400,7 @@ export function createMarkdownComponents(theme: TypographyTheme) {
     }: {
       children?: ReactNode;
     } & HTMLAttributes<HTMLTableHeaderCellElement>) => (
-      <th className={theme.components.th} {...props}>
+      <th scope="col" className={theme.components.th} {...props}>
         {replaceBrString(children)}
       </th>
     ),

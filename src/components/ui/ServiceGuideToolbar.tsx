@@ -26,6 +26,7 @@ export default function ServiceGuideToolbar() {
               className={`w-4 h-4 ${
                 isAllReady ? 'text-emerald-600' : 'text-primary-600'
               }`}
+              aria-hidden="true"
             />
             <span>
               {t(
@@ -37,7 +38,14 @@ export default function ServiceGuideToolbar() {
           </div>
 
           {/* Progress Bar */}
-          <div className="w-20 sm:w-28 bg-gray-200 rounded-full h-2 overflow-hidden shrink-0">
+          <div
+            role="progressbar"
+            aria-valuenow={percentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Requirements checklist completion"
+            className="w-20 sm:w-28 bg-gray-200 rounded-full h-2 overflow-hidden shrink-0"
+          >
             <div
               className={`h-full transition-all duration-300 rounded-full ${
                 isAllReady ? 'bg-emerald-600' : 'bg-primary-600'
@@ -61,17 +69,20 @@ export default function ServiceGuideToolbar() {
             <button
               type="button"
               onClick={resetChecklist}
-              className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-red-600 font-medium transition cursor-pointer ml-1"
+              className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-red-700 font-medium transition cursor-pointer ml-1 px-2 py-1.5 min-h-[36px] rounded-md"
               title="Clear saved checkmarks for this guide"
             >
-              <RotateCcw className="w-3 h-3" />
+              <RotateCcw className="w-3 h-3" aria-hidden="true" />
               <span>{t('serviceGuide.resetChecklist', 'Reset Checklist')}</span>
             </button>
           )}
         </div>
       ) : (
         <div className="flex items-center gap-1.5 text-xs text-gray-600 font-medium">
-          <ShieldCheck className="w-4 h-4 text-primary-600 shrink-0" />
+          <ShieldCheck
+            className="w-4 h-4 text-primary-600 shrink-0"
+            aria-hidden="true"
+          />
           <span>
             {t(
               'serviceGuide.checklistEnabled',
@@ -85,10 +96,10 @@ export default function ServiceGuideToolbar() {
       <button
         type="button"
         onClick={handlePrint}
-        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 rounded-lg text-xs font-semibold shadow-2xs hover:border-gray-400 transition cursor-pointer shrink-0 self-start sm:self-auto"
+        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[36px] bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 rounded-lg text-xs font-semibold shadow-2xs hover:border-gray-400 transition cursor-pointer shrink-0 self-start sm:self-auto"
         aria-label="Print this guide or save as PDF"
       >
-        <Printer className="w-3.5 h-3.5 text-gray-600" />
+        <Printer className="w-3.5 h-3.5 text-gray-600" aria-hidden="true" />
         <span>{t('serviceGuide.printGuide', 'Print Guide / Save PDF')}</span>
       </button>
     </div>

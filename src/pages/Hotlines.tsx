@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useId } from 'react';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import TransparencyHeroBanner from '../components/ui/TransparencyHeroBanner';
 import SEO from '../components/SEO';
@@ -24,6 +24,7 @@ const Hotlines: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [copiedNumber, setCopiedNumber] = useState<string | null>(null);
+  const searchInputId = useId();
 
   const handleCopy = (num: string) => {
     // Strip non-digit characters for clean calling or copy pure string
@@ -70,7 +71,12 @@ const Hotlines: React.FC = () => {
 
         <TransparencyHeroBanner
           badge="Official 24/7 Civic Emergency Directory"
-          badgeIcon={<ShieldAlert className="w-3.5 h-3.5 text-red-300" />}
+          badgeIcon={
+            <ShieldAlert
+              className="w-3.5 h-3.5 text-red-300"
+              aria-hidden="true"
+            />
+          }
           title="Philippines & Morong Hotlines"
           description="Direct access to nationwide 24/7 emergency dispatch, disaster rescue, police, medical services, utilities, and local Morong frontline desks."
           tags={[
@@ -83,7 +89,7 @@ const Hotlines: React.FC = () => {
         {/* Quick Emergency Action Call Strip */}
         <div className="bg-gradient-to-r from-red-500/10 via-red-50 to-white border border-red-200 rounded-2xl p-4 sm:p-5 mb-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="relative flex h-3 w-3 shrink-0">
+            <span className="relative flex h-3 w-3 shrink-0" aria-hidden="true">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
             </span>
@@ -97,17 +103,17 @@ const Hotlines: React.FC = () => {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
               href="tel:911"
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold py-2.5 px-5 rounded-xl shadow-xs transition-colors text-sm"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold py-2.5 px-5 min-h-[44px] rounded-xl shadow-xs transition-colors text-sm"
             >
               <PhoneCall className="h-4 w-4" aria-hidden="true" />
               Call 911
             </a>
             <a
               href="tel:09171350541"
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-white text-gray-900 hover:bg-gray-50 border border-gray-300 font-bold py-2.5 px-4 rounded-xl transition-colors text-sm text-center shadow-2xs"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-white text-gray-900 hover:bg-gray-50 border border-gray-300 font-bold py-2.5 px-4 min-h-[44px] rounded-xl transition-colors text-sm text-center shadow-2xs"
             >
               <PhoneCall
                 className="h-4 w-4 text-primary-700"
@@ -121,21 +127,27 @@ const Hotlines: React.FC = () => {
         {/* Search & Filter Controls */}
         <div className="bg-white border border-gray-200 rounded-2xl p-4 md:p-6 mb-8 shadow-xs">
           <div className="relative mb-5">
+            <label htmlFor={searchInputId} className="sr-only">
+              Search emergency hotlines by agency, service, or number
+            </label>
             <Search
-              className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400"
+              className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500 pointer-events-none"
               aria-hidden="true"
             />
             <input
-              type="text"
+              id={searchInputId}
+              type="search"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search hotlines by agency, service, or number (e.g. 911, MDRRMO, Police, Meralco, Water, Mental Health)..."
-              className="w-full pl-11 pr-10 py-3 text-sm md:text-base border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
+              className="w-full pl-11 pr-16 py-3 min-h-[44px] text-sm md:text-base border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded"
+                aria-label="Clear hotline search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 px-2.5 py-1.5 min-h-[32px] rounded-lg cursor-pointer"
               >
                 Clear
               </button>
@@ -143,12 +155,18 @@ const Hotlines: React.FC = () => {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter hotlines by category"
+          >
             {HOTLINE_CATEGORIES.map(cat => (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={selectedCategory === cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   selectedCategory === cat.id
                     ? 'bg-primary-700 text-white shadow-xs'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -160,8 +178,16 @@ const Hotlines: React.FC = () => {
           </div>
         </div>
 
+        {/* Live region for clipboard copy announcements */}
+        <div className="sr-only" aria-live="polite">
+          {copiedNumber ? `Copied ${copiedNumber} to clipboard` : ''}
+        </div>
+
         {/* Results Count Summary */}
-        <div className="flex items-center justify-between mb-6 px-1">
+        <div
+          aria-live="polite"
+          className="flex flex-wrap items-center justify-between gap-2 mb-6 px-1"
+        >
           <p className="text-sm font-medium text-gray-600">
             Showing{' '}
             <span className="font-bold text-gray-900">
@@ -181,8 +207,9 @@ const Hotlines: React.FC = () => {
           </p>
           {selectedCategory !== 'all' && (
             <button
+              type="button"
               onClick={() => setSelectedCategory('all')}
-              className="text-xs font-semibold text-primary-700 hover:underline"
+              className="text-xs font-semibold text-primary-700 hover:underline py-1 px-2 rounded cursor-pointer"
             >
               Reset Filter
             </button>
@@ -209,7 +236,7 @@ const Hotlines: React.FC = () => {
                 >
                   <div>
                     {/* Category Badge & Availability */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span
                         className={`text-xs font-bold px-2.5 py-0.5 rounded-md ${
                           isLocal
@@ -221,18 +248,18 @@ const Hotlines: React.FC = () => {
                       >
                         {hotline.categoryLabel}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-gray-500">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-gray-600">
                         <Clock className="h-3 w-3" aria-hidden="true" />
                         {hotline.availability}
                       </span>
                     </div>
 
                     {/* Hotline Title & Agency */}
-                    <h3 className="text-base md:text-lg font-bold text-gray-950 leading-snug">
+                    <h2 className="text-base md:text-lg font-bold text-gray-950 leading-snug">
                       {hotline.name}
-                    </h3>
+                    </h2>
                     {hotline.agency && (
-                      <p className="text-xs text-gray-500 font-medium mt-0.5 flex items-center gap-1">
+                      <p className="text-xs text-gray-600 font-medium mt-0.5 flex items-center gap-1">
                         <Building2
                           className="h-3 w-3 shrink-0"
                           aria-hidden="true"
@@ -256,12 +283,12 @@ const Hotlines: React.FC = () => {
                       return (
                         <div
                           key={num}
-                          className="flex items-center justify-between gap-2 bg-gray-50 hover:bg-gray-100/80 p-2.5 rounded-xl border border-gray-200/80 transition-colors"
+                          className="flex flex-wrap items-center justify-between gap-2 bg-gray-50 hover:bg-gray-100/80 p-2.5 rounded-xl border border-gray-200/80 transition-colors"
                         >
                           <a
                             href={`tel:${cleanTel}`}
-                            className="flex items-center gap-2 font-mono font-bold text-sm md:text-base text-primary-700 hover:text-primary-800 transition-colors"
-                            title={`Call ${num}`}
+                            className="flex items-center gap-2 font-mono font-bold text-sm md:text-base text-primary-700 hover:text-primary-800 transition-colors py-1"
+                            aria-label={`Dial ${hotline.name} at ${num}`}
                           >
                             <PhoneCall
                               className="h-4 w-4 shrink-0 text-primary-600"
@@ -270,12 +297,12 @@ const Hotlines: React.FC = () => {
                             <span>{num}</span>
                           </a>
 
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-1.5 shrink-0">
                             <button
                               type="button"
                               onClick={() => handleCopy(num)}
-                              className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-200 transition-colors cursor-pointer"
-                              aria-label={`Copy ${num}`}
+                              className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 min-h-[36px] rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-200 transition-colors cursor-pointer"
+                              aria-label={`Copy ${hotline.name} number ${num}`}
                             >
                               {isCopied ? (
                                 <>
@@ -288,7 +315,7 @@ const Hotlines: React.FC = () => {
                               ) : (
                                 <>
                                   <Copy
-                                    className="h-3.5 w-3.5 text-gray-500"
+                                    className="h-3.5 w-3.5 text-gray-600"
                                     aria-hidden="true"
                                   />
                                   <span>Copy</span>
@@ -298,7 +325,8 @@ const Hotlines: React.FC = () => {
 
                             <a
                               href={`tel:${cleanTel}`}
-                              className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-md bg-primary-600 hover:bg-primary-700 text-white transition-colors"
+                              aria-label={`Call ${hotline.name} at ${num}`}
+                              className="inline-flex items-center justify-center gap-1 text-xs font-bold px-3 py-1.5 min-h-[36px] rounded-md bg-primary-600 hover:bg-primary-700 text-white transition-colors"
                             >
                               Call
                             </a>
@@ -308,8 +336,8 @@ const Hotlines: React.FC = () => {
                     })}
 
                     {/* Extra Badges & Links */}
-                    <div className="flex items-center justify-between text-xs text-gray-500 pt-1">
-                      <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 pt-1">
+                      <div className="flex flex-wrap items-center gap-2">
                         {hotline.tollFree && (
                           <span className="text-emerald-700 font-semibold flex items-center gap-0.5">
                             Toll-Free
@@ -330,13 +358,17 @@ const Hotlines: React.FC = () => {
                           href={hotline.website}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-0.5 text-primary-700 hover:underline font-medium"
+                          className="inline-flex items-center gap-0.5 text-primary-700 hover:underline font-medium py-1"
                         >
                           <span>Website</span>
                           <ExternalLink
                             className="h-3 w-3"
                             aria-hidden="true"
                           />
+                          <span className="sr-only">
+                            {' '}
+                            for {hotline.name} (opens in new tab)
+                          </span>
                         </a>
                       )}
                     </div>
@@ -351,19 +383,20 @@ const Hotlines: React.FC = () => {
               className="h-10 w-10 text-amber-500 mx-auto mb-3"
               aria-hidden="true"
             />
-            <h3 className="text-lg font-bold text-gray-900 mb-1">
+            <h2 className="text-lg font-bold text-gray-900 mb-1">
               No Hotlines Found
-            </h3>
+            </h2>
             <p className="text-gray-600 text-sm max-w-md mx-auto mb-5">
               No matching hotlines were found for &ldquo;{searchQuery}&rdquo;.
               Try another agency name, number, or clear your search filters.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer"
+              className="px-4 py-2 min-h-[40px] bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer"
             >
               Reset Search
             </button>
@@ -372,9 +405,9 @@ const Hotlines: React.FC = () => {
 
         {/* Civic Guidelines Box */}
         <div className="mt-12 bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
-          <h4 className="text-base font-bold text-gray-900 mb-2">
+          <h2 className="text-base font-bold text-gray-900 mb-2">
             Emergency Calling Guidelines
-          </h4>
+          </h2>
           <ul className="text-xs md:text-sm text-gray-600 space-y-2 list-disc list-inside">
             <li>
               <strong>State Your Exact Location First:</strong> Always tell the
@@ -390,8 +423,8 @@ const Hotlines: React.FC = () => {
               operating hours (8:00 AM – 5:00 PM).
             </li>
             <li>
-              <strong>Power Outages & Fallen Lines:</strong> To report hazardous
-              electric lines in Morong, call Meralco directly at{' '}
+              <strong>Power Outages &amp; Fallen Lines:</strong> To report
+              hazardous electric lines in Morong, call Meralco directly at{' '}
               <strong>16211</strong> or notify the Morong Fire Station at{' '}
               <strong>0908-441-7754</strong>.
             </li>

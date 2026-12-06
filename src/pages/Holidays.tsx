@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useId } from 'react';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import TransparencyHeroBanner from '../components/ui/TransparencyHeroBanner';
 import SEO from '../components/SEO';
@@ -20,6 +20,9 @@ const Holidays: React.FC = () => {
   const [filterType, setFilterType] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [upcomingOnly, setUpcomingOnly] = useState<boolean>(false);
+
+  const searchInputId = useId();
+  const yearSelectId = useId();
 
   const holidays = useMemo(() => {
     return getHolidaysForYear(selectedYear);
@@ -83,7 +86,12 @@ const Holidays: React.FC = () => {
 
         <TransparencyHeroBanner
           badge="Official Philippine & Local Civic Calendar"
-          badgeIcon={<Calendar className="w-3.5 h-3.5 text-blue-300" />}
+          badgeIcon={
+            <Calendar
+              className="w-3.5 h-3.5 text-blue-300"
+              aria-hidden="true"
+            />
+          }
           title={`Philippines & Morong Holidays ${selectedYear}`}
           description="Nationwide regular holidays, special non-working days, local Rizal observances, and official DOLE compensation guidelines for workers and employers."
           tags={[
@@ -97,9 +105,12 @@ const Holidays: React.FC = () => {
         {nextHoliday && (
           <div className="bg-gradient-to-r from-primary-500/10 via-primary-50 to-white border border-primary-200 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-3 w-3 shrink-0 rounded-full bg-primary-600 animate-pulse" />
+              <span
+                className="flex h-3 w-3 shrink-0 rounded-full bg-primary-600 animate-pulse"
+                aria-hidden="true"
+              />
               <div>
-                <div className="text-xs uppercase tracking-wider text-primary-900 font-bold flex items-center gap-2">
+                <div className="text-xs uppercase tracking-wider text-primary-900 font-bold flex flex-wrap items-center gap-2">
                   <span>Next Observed Holiday:</span>
                   <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary-700 text-white">
                     {nextHoliday.daysUntil === 0
@@ -117,7 +128,10 @@ const Holidays: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-2.5 text-xs text-gray-600 shrink-0">
               <div className="flex items-center gap-1.5 font-medium text-gray-800 bg-white border border-gray-200 px-3 py-1.5 rounded-lg shadow-2xs">
-                <CalendarDays className="h-3.5 w-3.5 text-primary-600" />
+                <CalendarDays
+                  className="h-3.5 w-3.5 text-primary-600 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>
                   {nextHoliday.date}, {selectedYear} ({nextHoliday.dayOfWeek})
                 </span>
@@ -130,15 +144,15 @@ const Holidays: React.FC = () => {
         )}
 
         {/* Quick Metrics Bar */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-2xs">
-            <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+            <div className="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">
               Total Observed
             </div>
             <div className="text-2xl sm:text-3xl font-extrabold text-gray-900">
               {holidays.length}
             </div>
-            <div className="text-xs text-gray-500 mt-1">
+            <div className="text-xs text-gray-600 mt-1">
               Calendar year {selectedYear}
             </div>
           </div>
@@ -156,10 +170,10 @@ const Holidays: React.FC = () => {
           </div>
 
           <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-2xs">
-            <div className="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">
+            <div className="text-xs font-semibold text-amber-800 uppercase tracking-wider mb-1">
               Special Non-Working
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-amber-700">
+            <div className="text-2xl sm:text-3xl font-extrabold text-amber-800">
               {specialCount}
             </div>
             <div className="text-xs text-amber-800 font-medium mt-1">
@@ -175,7 +189,7 @@ const Holidays: React.FC = () => {
               {localCount}
             </div>
             <div className="text-xs text-purple-800 font-medium mt-1">
-              Provincial & municipal
+              Provincial &amp; municipal
             </div>
           </div>
         </div>
@@ -185,21 +199,27 @@ const Holidays: React.FC = () => {
           <div className="flex flex-col md:flex-row gap-3">
             {/* Search input */}
             <div className="relative flex-1">
+              <label htmlFor={searchInputId} className="sr-only">
+                Search holidays by name, date, month, or proclamation
+              </label>
               <Search
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 pointer-events-none"
                 aria-hidden="true"
               />
               <input
-                type="text"
+                id={searchInputId}
+                type="search"
                 placeholder="Search holiday by name, date, month, or proclamation..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 placeholder-gray-400"
+                className="w-full pl-10 pr-16 py-2.5 min-h-[42px] text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 placeholder-gray-500"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-gray-600 px-1 py-0.5 rounded"
+                  aria-label="Clear holiday search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 px-2.5 py-1.5 min-h-[30px] rounded-md cursor-pointer"
                 >
                   Clear
                 </button>
@@ -208,13 +228,17 @@ const Holidays: React.FC = () => {
 
             {/* Year Selector */}
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-gray-500 whitespace-nowrap">
+              <label
+                htmlFor={yearSelectId}
+                className="text-xs font-semibold text-gray-700 whitespace-nowrap"
+              >
                 Year:
-              </span>
+              </label>
               <select
+                id={yearSelectId}
                 value={selectedYear}
                 onChange={e => setSelectedYear(Number(e.target.value))}
-                className="text-sm font-semibold border border-gray-300 rounded-xl px-3 py-2.5 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="text-sm font-semibold border border-gray-300 rounded-xl px-3 py-2.5 min-h-[42px] bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
               >
                 <option value={2025}>2025</option>
                 <option value={2026}>2026</option>
@@ -225,7 +249,11 @@ const Holidays: React.FC = () => {
 
           {/* Category tabs and toggle */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100">
-            <div className="flex flex-wrap gap-1.5">
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter holidays by classification"
+            >
               {[
                 { id: 'all', label: 'All Holidays' },
                 { id: 'regular', label: 'Regular Holidays' },
@@ -234,8 +262,10 @@ const Holidays: React.FC = () => {
               ].map(tab => (
                 <button
                   key={tab.id}
+                  type="button"
+                  aria-pressed={filterType === tab.id}
                   onClick={() => setFilterType(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                  className={`px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     filterType === tab.id
                       ? 'bg-primary-700 text-white shadow-2xs'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -246,30 +276,33 @@ const Holidays: React.FC = () => {
               ))}
             </div>
 
-            <label className="flex items-center gap-2 text-xs font-medium text-gray-700 cursor-pointer select-none">
+            <label className="flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-700 cursor-pointer select-none min-h-[38px]">
               <input
                 type="checkbox"
                 checked={upcomingOnly}
                 onChange={e => setUpcomingOnly(e.target.checked)}
-                className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 h-4 w-4"
+                className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 h-4 w-4 shrink-0"
               />
               <span>Show Upcoming Only</span>
             </label>
           </div>
         </div>
 
-        {/* Results List / Table */}
+        {/* Results List */}
         <div className="bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
-          <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
+          <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between gap-3 flex-wrap">
             <div>
               <h2 className="text-base font-bold text-gray-900">
                 {selectedYear} Official Holiday Calendar
               </h2>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-600" aria-live="polite">
                 Showing {filteredHolidays.length} of {holidays.length} holidays
               </p>
             </div>
-            <div className="hidden sm:flex items-center gap-2 text-xs text-gray-500">
+            <div
+              className="hidden sm:flex items-center gap-3 text-xs text-gray-600"
+              aria-hidden="true"
+            >
               <span className="flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-primary-600 inline-block" />{' '}
                 Regular
@@ -288,23 +321,24 @@ const Holidays: React.FC = () => {
           {filteredHolidays.length === 0 ? (
             <div className="py-16 text-center px-4">
               <CalendarDays
-                className="h-10 w-10 text-gray-300 mx-auto mb-3"
+                className="h-10 w-10 text-gray-400 mx-auto mb-3"
                 aria-hidden="true"
               />
               <h3 className="text-base font-bold text-gray-800">
                 No holidays match your filter
               </h3>
-              <p className="text-sm text-gray-500 mt-1 max-w-sm mx-auto">
+              <p className="text-sm text-gray-600 mt-1 max-w-sm mx-auto">
                 Try clearing your search term or switching to the &quot;All
                 Holidays&quot; tab.
               </p>
               <button
+                type="button"
                 onClick={() => {
                   setFilterType('all');
                   setSearchQuery('');
                   setUpcomingOnly(false);
                 }}
-                className="mt-4 inline-flex items-center px-4 py-2 text-xs font-semibold rounded-lg bg-primary-50 text-primary-700 hover:bg-primary-100 transition-colors"
+                className="mt-4 inline-flex items-center px-4 py-2 min-h-[38px] text-xs font-semibold rounded-lg bg-primary-50 text-primary-700 hover:bg-primary-100 transition-colors cursor-pointer"
               >
                 Reset all filters
               </button>
@@ -333,6 +367,7 @@ const Holidays: React.FC = () => {
                               ? 'bg-amber-50 border-amber-200 text-amber-900'
                               : 'bg-purple-50 border-purple-200 text-purple-900'
                         }`}
+                        aria-hidden="true"
                       >
                         <span className="text-xs uppercase font-bold tracking-wider">
                           {item.date.split(' ')[0].substring(0, 3)}
@@ -343,7 +378,7 @@ const Holidays: React.FC = () => {
                       </div>
 
                       {/* Title and details */}
-                      <div className="space-y-1">
+                      <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="text-base sm:text-lg font-bold text-gray-900">
                             {item.name}
@@ -368,9 +403,9 @@ const Holidays: React.FC = () => {
 
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-600 pt-1">
                           <span className="font-semibold text-gray-700">
-                            {item.dayOfWeek}
+                            {item.date} ({item.dayOfWeek})
                           </span>
-                          <span>•</span>
+                          <span aria-hidden="true">•</span>
                           <span className="text-gray-600 font-mono text-xs">
                             {item.legalBasis}
                           </span>
@@ -379,15 +414,21 @@ const Holidays: React.FC = () => {
                     </div>
 
                     {/* Right: Countdown badge */}
-                    <div className="sm:text-right shrink-0 pl-18 sm:pl-0 flex sm:flex-col items-center sm:items-end justify-between gap-1">
+                    <div className="sm:text-right shrink-0 pl-[4.5rem] sm:pl-0 flex sm:flex-col items-center sm:items-end justify-between gap-1">
                       {item.daysUntil === 0 ? (
                         <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                          <CheckCircle2
+                            className="h-3.5 w-3.5 text-emerald-600"
+                            aria-hidden="true"
+                          />
                           Observed Today!
                         </span>
                       ) : item.daysUntil > 0 ? (
                         <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-50 text-primary-800 font-medium text-xs border border-blue-100">
-                          <Clock className="h-3.5 w-3.5 text-primary-600" />
+                          <Clock
+                            className="h-3.5 w-3.5 text-primary-600"
+                            aria-hidden="true"
+                          />
                           In {item.daysUntil} day
                           {item.daysUntil > 1 ? 's' : ''}
                         </span>
@@ -407,12 +448,15 @@ const Holidays: React.FC = () => {
         {/* DOLE Holiday Pay Compensation Guide */}
         <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 shadow-xs space-y-6">
           <div className="flex items-center gap-3 border-b border-gray-200 pb-4">
-            <div className="p-2.5 rounded-xl bg-primary-100 text-primary-800">
-              <Scale className="h-5 w-5" aria-hidden="true" />
+            <div
+              className="p-2.5 rounded-xl bg-primary-100 text-primary-800 shrink-0"
+              aria-hidden="true"
+            >
+              <Scale className="h-5 w-5" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-gray-900">
-                DOLE Holiday Pay Rules & Worker Entitlements
+                DOLE Holiday Pay Rules &amp; Worker Entitlements
               </h2>
               <p className="text-xs sm:text-sm text-gray-600">
                 Standard wage computation under Department of Labor and
@@ -424,9 +468,12 @@ const Holidays: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Regular Holiday Computation */}
             <div className="bg-primary-50/50 rounded-xl border border-primary-200/80 p-5 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-base font-bold text-primary-950 flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-primary-600" />
+                  <span
+                    className="w-3 h-3 rounded-full bg-primary-600 shrink-0"
+                    aria-hidden="true"
+                  />
                   Regular Holidays
                 </h3>
                 <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary-100 text-primary-800 border border-primary-300">
@@ -468,9 +515,12 @@ const Holidays: React.FC = () => {
 
             {/* Special Non-Working Day Computation */}
             <div className="bg-amber-50/40 rounded-xl border border-amber-200/80 p-5 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-base font-bold text-amber-950 flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-amber-500" />
+                  <span
+                    className="w-3 h-3 rounded-full bg-amber-500 shrink-0"
+                    aria-hidden="true"
+                  />
                   Special Non-Working Days
                 </h3>
                 <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
@@ -520,7 +570,7 @@ const Holidays: React.FC = () => {
             />
             <div>
               <strong className="text-gray-900">
-                Legal Note on Islamic & Moving Holidays:
+                Legal Note on Islamic &amp; Moving Holidays:
               </strong>{' '}
               Proclamations declaring national holidays for the observance of
               Eid&apos;l Fitr and Eid&apos;l Adha are issued after the

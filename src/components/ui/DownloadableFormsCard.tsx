@@ -14,13 +14,16 @@ export default function DownloadableFormsCard({
   return (
     <div className="mb-8 p-5 bg-blue-50/70 border border-blue-200 rounded-xl space-y-3 print:border-gray-400 print:bg-white">
       <div className="flex items-center gap-2">
-        <FileDown className="w-5 h-5 text-primary-700 shrink-0" />
-        <h3 className="text-base font-bold text-gray-900">
+        <FileDown
+          className="w-5 h-5 text-primary-700 shrink-0"
+          aria-hidden="true"
+        />
+        <h2 className="text-base font-bold text-gray-900">
           {t(
             'serviceGuide.downloadableFormsTitle',
             'Official Downloadable Blank Forms & Templates'
           )}
-        </h3>
+        </h2>
       </div>
       <p className="text-xs text-gray-600">
         {t(
@@ -39,20 +42,26 @@ export default function DownloadableFormsCard({
               href={form.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg hover:border-primary-500 hover:shadow-xs transition group cursor-pointer"
+              className="flex items-center justify-between p-3 min-h-[48px] bg-white border border-gray-200 rounded-lg hover:border-primary-500 hover:shadow-xs transition group cursor-pointer"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 uppercase shrink-0">
                   {form.fileType || 'PDF'}
                 </span>
-                <span className="text-xs font-semibold text-gray-900 group-hover:text-primary-700 truncate">
+                <span className="text-xs font-semibold text-gray-900 group-hover:text-primary-700 line-clamp-2 sm:line-clamp-none">
                   {form.title}
                 </span>
               </div>
               {isExternal ? (
-                <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-primary-600 shrink-0 ml-2" />
+                <ExternalLink
+                  className="w-3.5 h-3.5 text-gray-500 group-hover:text-primary-600 shrink-0 ml-2"
+                  aria-hidden="true"
+                />
               ) : (
-                <FileDown className="w-3.5 h-3.5 text-gray-400 group-hover:text-primary-600 shrink-0 ml-2" />
+                <FileDown
+                  className="w-3.5 h-3.5 text-gray-500 group-hover:text-primary-600 shrink-0 ml-2"
+                  aria-hidden="true"
+                />
               )}
             </a>
           );

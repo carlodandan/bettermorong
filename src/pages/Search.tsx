@@ -30,10 +30,10 @@ export default function Search() {
         description="Search public services, departments, ordinances, and hotlines in the Municipality of Morong, Rizal on BetterMorong."
         keywords="BetterMorong search, Morong services directory, Morong ordinances, Morong departments"
       />
-      <main className="container mx-auto px-4 max-w-4xl min-h-[70vh] py-8 md:py-12">
+      <div className="container mx-auto px-4 max-w-4xl min-h-[70vh] py-8 md:py-12">
         {/* Header */}
         <div className="mb-6">
-          <span className="text-xs font-semibold uppercase tracking-wider text-primary-700 bg-primary-50 px-3 py-1 rounded-full border border-primary-200">
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary-700 bg-primary-50 px-3 py-1 rounded-full border border-primary-200">
             Citizen Search
           </span>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-950 mt-2">
@@ -51,7 +51,7 @@ export default function Search() {
             Search services, departments, and public guides
           </label>
           <SearchIcon
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -60,24 +60,27 @@ export default function Search() {
             value={query}
             onChange={e => setQuery(e.target.value || null)}
             placeholder="Type a service, office, or topic (e.g. business permit, birth certificate, vaccination)..."
-            className="w-full pl-11 pr-10 py-3.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600 transition-colors"
-            autoFocus
+            className="w-full pl-11 pr-12 py-3.5 bg-white border border-gray-300 rounded-lg text-sm sm:text-base text-gray-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600 transition-colors"
           />
           {hasQuery && (
             <button
               type="button"
               onClick={() => setQuery(null)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1 rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer"
               aria-label="Clear search input"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-gray-200 pb-3">
-          <span className="text-xs font-medium text-gray-500 mr-1">
+        <div
+          className="flex flex-wrap items-center gap-2 mb-6 border-b border-gray-200 pb-3"
+          role="group"
+          aria-label="Filter search results"
+        >
+          <span className="text-xs font-medium text-gray-600 mr-1">
             Filter by:
           </span>
           {(
@@ -91,8 +94,9 @@ export default function Search() {
             <button
               key={tab.id}
               type="button"
+              aria-pressed={activeFilter === tab.id}
               onClick={() => setActiveFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3.5 py-2 min-h-[38px] rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 activeFilter === tab.id
                   ? 'bg-primary-700 text-white shadow-sm'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:text-gray-900'
@@ -107,7 +111,7 @@ export default function Search() {
         {!hasQuery && (
           <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 mb-8">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-700 mb-3">
-              Frequently Accessed Services & Topics
+              Frequently Accessed Services &amp; Topics
             </h2>
             <div className="flex flex-wrap gap-2">
               {popularSearchTags.map(tag => (
@@ -115,7 +119,7 @@ export default function Search() {
                   key={tag.label}
                   type="button"
                   onClick={() => setQuery(tag.query)}
-                  className="inline-flex items-center text-xs font-medium bg-white text-primary-700 border border-primary-200 px-3 py-1.5 rounded-full hover:bg-primary-50 hover:border-primary-300 transition-colors cursor-pointer shadow-2xs"
+                  className="inline-flex items-center text-xs font-medium bg-white text-primary-700 border border-primary-200 px-3.5 py-2 min-h-[36px] rounded-full hover:bg-primary-50 hover:border-primary-300 transition-colors cursor-pointer shadow-2xs"
                 >
                   {tag.label}
                 </button>
@@ -126,11 +130,15 @@ export default function Search() {
 
         {/* Results list */}
         {hasQuery && results.length === 0 && (
-          <div className="text-center py-12 bg-gray-50 rounded-lg border border-gray-200">
+          <div
+            role="status"
+            aria-live="polite"
+            className="text-center py-12 px-4 bg-gray-50 rounded-lg border border-gray-200"
+          >
             <p className="text-base font-semibold text-gray-800">
               No results found for &ldquo;{query}&rdquo;
             </p>
-            <p className="text-sm text-gray-500 mt-1 max-w-md mx-auto">
+            <p className="text-sm text-gray-600 mt-1 max-w-md mx-auto">
               Please check your spelling, try fewer keywords, or browse from the
               suggested common services below:
             </p>
@@ -140,7 +148,7 @@ export default function Search() {
                   key={tag.label}
                   type="button"
                   onClick={() => setQuery(tag.query)}
-                  className="text-xs font-medium bg-white text-primary-700 border border-primary-200 px-3 py-1.5 rounded-full hover:bg-primary-50 transition-colors"
+                  className="text-xs font-medium bg-white text-primary-700 border border-primary-200 px-3.5 py-2 min-h-[36px] rounded-full hover:bg-primary-50 transition-colors cursor-pointer"
                 >
                   {tag.label}
                 </button>
@@ -151,7 +159,10 @@ export default function Search() {
 
         {hasQuery && results.length > 0 && (
           <div>
-            <p className="text-xs font-medium text-gray-500 mb-4">
+            <p
+              aria-live="polite"
+              className="text-xs font-medium text-gray-600 mb-4"
+            >
               Showing {results.length} result{results.length !== 1 ? 's' : ''}{' '}
               for &ldquo;{query}&rdquo;
             </p>
@@ -163,7 +174,7 @@ export default function Search() {
                   className="block group bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-400 hover:shadow-xs transition-all"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <span
                           className={`text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${
@@ -185,7 +196,7 @@ export default function Search() {
                       </p>
                     </div>
                     <ArrowRight
-                      className="h-4 w-4 text-gray-400 group-hover:text-primary-600 shrink-0 mt-1 transition-transform group-hover:translate-x-0.5"
+                      className="h-4 w-4 text-gray-500 group-hover:text-primary-600 shrink-0 mt-1 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </div>
@@ -194,7 +205,7 @@ export default function Search() {
             </div>
           </div>
         )}
-      </main>
+      </div>
     </>
   );
 }

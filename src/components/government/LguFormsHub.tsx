@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useId } from 'react';
 import {
   Search,
   FileDown,
@@ -214,6 +214,7 @@ const allForms: FormItem[] = allRawDocs
 export default function LguFormsHub() {
   const [selectedDept, setSelectedDept] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const searchInputId = useId();
 
   // Department counts
   const counts = useMemo(() => {
@@ -250,7 +251,7 @@ export default function LguFormsHub() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/30 text-blue-200 border border-blue-400/30">
-              <ShieldCheck className="w-3.5 h-3.5" />
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
               <span>ARTA RA 11032 Ease of Doing Business Standard</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">
@@ -278,15 +279,24 @@ export default function LguFormsHub() {
         {/* Quick Advice Bar */}
         <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-blue-200/90">
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-blue-300" />
+            <CheckCircle2
+              className="w-4 h-4 text-blue-300 shrink-0"
+              aria-hidden="true"
+            />
             <span>Zero Hidden Fees: Only official municipal rates</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-blue-300" />
+            <Clock
+              className="w-4 h-4 text-blue-300 shrink-0"
+              aria-hidden="true"
+            />
             <span>No-Noon-Break Policy: 8:00 AM – 5:00 PM</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Building className="w-4 h-4 text-blue-300" />
+            <Building
+              className="w-4 h-4 text-blue-300 shrink-0"
+              aria-hidden="true"
+            />
             <span>PACD Desk at Ground Floor Lobby</span>
           </div>
         </div>
@@ -296,27 +306,39 @@ export default function LguFormsHub() {
       <div className="bg-white border border-gray-200 rounded-xl p-4 md:p-5 shadow-xs space-y-4">
         {/* Search Input */}
         <div className="relative">
-          <Search className="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <label htmlFor={searchInputId} className="sr-only">
+            Search downloadable forms
+          </label>
+          <Search
+            className="w-5 h-5 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
+          />
           <input
-            type="text"
+            id={searchInputId}
+            type="search"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search forms by keyword (e.g., building, business permit, sanitary, electrical, occupancy, ARTA)..."
-            className="w-full pl-10 pr-10 py-2.5 text-sm md:text-base bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition"
+            className="w-full pl-10 pr-12 py-2.5 min-h-[42px] text-sm md:text-base bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition"
           />
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1"
-              aria-label="Clear search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 p-2 rounded-md cursor-pointer"
+              aria-label="Clear form search"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
           )}
         </div>
 
         {/* Department Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        <div
+          role="tablist"
+          aria-label="Filter forms by department"
+          className="flex items-center gap-2 overflow-x-auto py-1.5 px-0.5 scrollbar-thin"
+        >
           {DEPARTMENT_TABS.map(tab => {
             const Icon = tab.icon;
             const count = counts[tab.key] || 0;
@@ -324,20 +346,23 @@ export default function LguFormsHub() {
             return (
               <button
                 key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
                 onClick={() => setSelectedDept(tab.key)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-lg text-xs md:text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-primary-700 text-white shadow-xs'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:text-gray-900'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{tab.label}</span>
                 <span
                   className={`text-xs px-1.5 py-0.5 rounded-full ${
                     isSelected
                       ? 'bg-primary-800 text-white'
-                      : 'bg-gray-200 text-gray-600'
+                      : 'bg-gray-200 text-gray-700'
                   }`}
                 >
                   {count}
@@ -346,12 +371,21 @@ export default function LguFormsHub() {
             );
           })}
         </div>
+
+        <p className="text-xs text-gray-600" aria-live="polite">
+          Showing{' '}
+          <strong className="text-gray-900">{filteredForms.length}</strong> of{' '}
+          <strong className="text-gray-900">{allForms.length}</strong> forms
+        </p>
       </div>
 
       {/* Forms Grid */}
       {filteredForms.length === 0 ? (
         <div className="bg-white border border-gray-200 rounded-xl p-12 text-center space-y-3">
-          <AlertCircle className="w-12 h-12 text-gray-400 mx-auto" />
+          <AlertCircle
+            className="w-12 h-12 text-gray-500 mx-auto"
+            aria-hidden="true"
+          />
           <h3 className="text-lg font-bold text-gray-900">
             No application forms found
           </h3>
@@ -360,11 +394,12 @@ export default function LguFormsHub() {
             different keyword or reset your department filter.
           </p>
           <button
+            type="button"
             onClick={() => {
               setSearchQuery('');
               setSelectedDept('all');
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary-700 hover:bg-primary-800 text-white text-xs font-semibold rounded-lg transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[38px] bg-primary-700 hover:bg-primary-800 text-white text-xs font-semibold rounded-lg transition cursor-pointer"
           >
             Reset Filters
           </button>
@@ -386,12 +421,15 @@ export default function LguFormsHub() {
                         ? 'Checklist / Requirements'
                         : 'Application Form'}
                   </span>
-                  <span className="text-[11px] font-medium text-gray-500">
+                  <span className="text-[11px] font-medium text-gray-600">
                     {formatFileSize(form.fileSize)}
                   </span>
                   {form.processingTime && (
-                    <span className="text-[11px] font-medium text-gray-500 ml-auto inline-flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-gray-400" />
+                    <span className="text-[11px] font-medium text-gray-600 sm:ml-auto inline-flex items-center gap-1">
+                      <Clock
+                        className="w-3 h-3 text-gray-500 shrink-0"
+                        aria-hidden="true"
+                      />
                       {form.processingTime}
                     </span>
                   )}
@@ -404,7 +442,10 @@ export default function LguFormsHub() {
 
                 {/* Department */}
                 <p className="text-xs font-semibold text-primary-700 flex items-center gap-1.5">
-                  <Building className="w-3.5 h-3.5 shrink-0" />
+                  <Building
+                    className="w-3.5 h-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{form.department}</span>
                 </p>
 
@@ -419,10 +460,10 @@ export default function LguFormsHub() {
                 {form.guideLink ? (
                   <Link
                     to={form.guideLink}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 hover:text-primary-800 transition"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary-700 hover:text-primary-800 py-1.5 transition"
                   >
                     <span>{form.guideLabel || 'View Guide'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                 ) : (
                   <span />
@@ -432,11 +473,17 @@ export default function LguFormsHub() {
                   href={form.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-700 hover:bg-primary-800 text-white rounded-lg text-xs font-semibold transition shrink-0 shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] bg-primary-700 hover:bg-primary-800 text-white rounded-lg text-xs font-semibold transition shrink-0 shadow-2xs"
                 >
-                  <FileDown className="w-3.5 h-3.5" />
+                  <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Download PDF</span>
-                  <ExternalLink className="w-3 h-3 opacity-70" />
+                  <ExternalLink
+                    className="w-3 h-3 opacity-70"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only">
+                    : {form.title} (opens in new tab)
+                  </span>
                 </a>
               </div>
             </div>
@@ -447,7 +494,10 @@ export default function LguFormsHub() {
       {/* ARTA & Red Tape Advisory Footer */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 md:p-6 text-xs text-gray-700 space-y-3">
         <div className="flex items-center gap-2 text-sm font-bold text-gray-900">
-          <ShieldCheck className="w-4 h-4 text-primary-700" />
+          <ShieldCheck
+            className="w-4 h-4 text-primary-700 shrink-0"
+            aria-hidden="true"
+          />
           <span>
             Citizen Rights under the Ease of Doing Business Act (RA 11032)
           </span>
@@ -472,7 +522,7 @@ export default function LguFormsHub() {
               to="/government/transparency-documents/procurement-monitoring-reports"
               className="text-primary-700 font-semibold underline hover:text-primary-800"
             >
-              View Municipal Bids & Contracts
+              View Municipal Bids &amp; Contracts
             </Link>
           </span>
         </div>
