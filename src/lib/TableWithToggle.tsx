@@ -259,7 +259,7 @@ export const TableWithToggle = ({
           tabIndex={0}
           role="region"
           aria-label="Scrollable data table"
-          className="overflow-x-auto rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+          className="overflow-x-auto rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 print:overflow-visible print:rounded-none"
         >
           <table
             className={`${theme.components.table} sticky-table`}
