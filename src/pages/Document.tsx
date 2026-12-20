@@ -432,13 +432,21 @@ export default function Document({
         <Breadcrumbs className="mb-6 print:hidden" items={breadcrumbs} />
 
         {/* Printable Canonical Source Header */}
-        <div className="print-source-header hidden print:block mb-6 pb-3 border-b-2 border-black text-xs text-gray-800">
-          <div className="font-bold text-base text-black">
+        <div className="print-source-header hidden print:block mb-4 pb-2 border-b-2 border-black text-xs text-black">
+          <div className="font-bold text-sm text-black">
             BetterMorong — Citizen Services &amp; Transparency Portal
           </div>
-          <div>
-            Municipality of Morong, Rizal • Official Citizen Service Guide
+          <div className="text-gray-700">
+            Municipality of Morong, Rizal •{' '}
+            {isGovernment
+              ? 'Official Public Document'
+              : 'Official Citizen Service Guide'}
           </div>
+          {typeof window !== 'undefined' && (
+            <div className="text-[10px] font-mono text-gray-700 mt-0.5 break-all">
+              Online guide: {window.location.href}
+            </div>
+          )}
         </div>
 
         <TransparencyHeroBanner
@@ -507,7 +515,7 @@ export default function Document({
           </div>
         </article>
         {documentSlug === 'get-cedula-and-individual-working-permit' && (
-          <div className="mt-8">
+          <div className="mt-8 print:hidden">
             <Suspense
               fallback={
                 <div
@@ -525,7 +533,7 @@ export default function Document({
         )}
         {documentSlug ===
           'pay-real-property-tax-amilyar-and-get-tax-clearance' && (
-          <div className="mt-8">
+          <div className="mt-8 print:hidden">
             <Suspense
               fallback={
                 <div

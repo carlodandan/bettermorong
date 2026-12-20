@@ -101,7 +101,7 @@ export default function TaxAndCedulaEstimator({
   };
 
   return (
-    <div className="my-8 bg-white border border-gray-200 rounded-2xl shadow-xs overflow-hidden print:border-gray-300">
+    <div className="my-8 bg-white border border-gray-200 rounded-2xl shadow-xs overflow-hidden print:hidden">
       {/* Header with Title and Privacy Badge */}
       <div className="bg-linear-to-r from-blue-900 via-primary-800 to-primary-700 text-white p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

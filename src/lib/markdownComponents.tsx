@@ -61,7 +61,7 @@ function InteractiveTaskListItem({
 
   return (
     <li
-      className={`task-list-item group flex items-start gap-3 py-2.5 px-3 rounded-xl transition-all duration-150 border cursor-pointer select-none my-1.5 ${
+      className={`task-list-item group flex items-start gap-3 py-2.5 px-3 rounded-xl transition-all duration-150 border cursor-pointer select-none my-1.5 print:bg-white print:border-gray-300 print:rounded-none print:py-1 print:px-2 ${
         isNested ? 'ml-4 sm:ml-6' : ''
       } ${
         isChecked
@@ -330,13 +330,26 @@ export function createMarkdownComponents(theme: TypographyTheme) {
           href.startsWith('/forms/') ||
           /\.(pdf|docx?|xlsx?|zip|csv)$/i.test(href));
       const shouldOpenNewTab = isExternal || isStaticFile;
+      const resolvedHref =
+        isStaticFile && href && !isExternal
+          ? `https://bettermorong.org${href.startsWith('/') ? '' : '/'}${href}`
+          : href;
+      const linkText = extractTextContent(children).trim();
+      const printUrl =
+        shouldOpenNewTab &&
+        resolvedHref &&
+        !linkText.toLowerCase().includes('http') &&
+        !linkText.includes(resolvedHref)
+          ? resolvedHref
+          : undefined;
 
       return (
         <a
-          href={href}
+          href={isStaticFile && !isExternal ? href : resolvedHref}
           className={theme.components.a}
           target={shouldOpenNewTab ? '_blank' : undefined}
           rel={shouldOpenNewTab ? 'noopener noreferrer' : undefined}
+          data-print-url={printUrl}
           {...props}
         >
           {children}
